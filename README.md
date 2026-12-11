@@ -1,50 +1,137 @@
-# VerifyDesk — Streamlit edition
+# VerifyDesk
 
-Independent, AI-assisted cybersecurity portfolio prototype for Anjalo Theophine Wilson. Fictional suppliers and simulated roles only.
+**Supplier bank-change control for UAE finance teams.** No supplier IBAN changes until an independent callback and a second person say so.
 
-## Upload to GitHub
+An independent, AI-assisted portfolio project by Anjalo Theophine Wilson. Version 3 replaces the browser-only demo with a real server: authenticated sessions, role-based access, maker-checker rules enforced with HTTP 403, a persistent database and a SHA-256 hash-chained audit log. The audit that motivated the rebuild is in [`docs/ARCHITECTURE_AUDIT.md`](docs/ARCHITECTURE_AUDIT.md).
 
-Create a separate repository named `verifydesk`. Upload these files into the repository root (top level):
+## What it does
 
-- app.py
-- requirements.txt
-- verifydesk.html
-- review-desk.webp
-- README.md
+Business Email Compromise usually works by persuading one person in accounts payable to type a new IBAN into the ERP. VerifyDesk sits in front of that edit:
 
-Extract the ZIP first. Do not upload the ZIP itself or place the files inside an extra folder. Public makes your source visible to everyone; Private keeps source restricted. This package contains fictional data and no credentials.
+1. **Request logged.** A maker records the request exactly as received. Nothing in the supplier master changes.
+2. **Automatic triage (advisory).** The server validates the 23-character UAE IBAN (ISO 13616 MOD-97 and the CBUAE bank code), flags IBANs already used by another supplier, scores look-alike and free-mail sender domains (Levenshtein distance and homoglyphs), and reads the message for pressure, secrecy and "call me on this new number" tactics. Triage never approves or skips a step.
+3. **Out-of-band callback.** A *different* maker calls the contact number locked in the supplier master and records the last four IBAN digits the supplier reads back. The server checks that the digits match.
+4. **Independent approval.** A checker approves. The server refuses (403) any approver who initiated or verified the request, any maker and any admin, whatever the browser sends.
+5. **Master updated, trail sealed.** The supplier master and its bank history change in the same transaction as the hash-chained audit event.
 
-## Deploy through Streamlit Community Cloud
+Incident controls: an admin **kill-switch** ("Freeze all pending IBAN changes", HTTP 423 until lifted), per-supplier **payment holds**, one-step **rollback** to the last verified IBAN, an **executive PDF** and a **verifiable JSON** export, and **encrypted snapshots**.
 
-At https://share.streamlit.io choose Create app and deploy from GitHub. Select your verifydesk repository, branch main, and main file path app.py. If prompted for Python, choose 3.12. Click Deploy. No API keys, secrets or payment details are required. GitHub access and app visibility are managed separately in your accounts.
+## Roles
 
-## Try it
+| Role | Can | Cannot |
+|---|---|---|
+| Maker / Verifier | Log requests; record the callback on someone else's request; reject | Approve anything; verify a request they logged |
+| Checker / Approver | Approve requests they neither logged nor verified; reject | Log or verify requests |
+| Admin | Kill-switch, payment holds, rollback, supplier import, users | Approve or verify bank changes |
 
-Open Atlas Fleet Parts as Alex. Tick the simulated callback confirmation, write an evidence note, then click Record callback. Switch to Sam, review the activity log and approve with a second note. For a failed fictional verification, reject the request instead. Cedar demonstrates an unusual sender domain and urgent language.
+## Run it
 
-## Implementation
+Python 3.12.
 
-app.py hosts a self-contained HTML/JavaScript interface inside Streamlit using st.iframe. This is an adaptation for Streamlit hosting, not a rewrite of the workflow into Python. The complete UI, styling and workflow source are in verifydesk.html. There is no dependency on the private ChatGPT Site or external JavaScript files. Streamlit is pinned to 1.67.0, the version used for the launcher check.
+```bash
+python -m pip install -r requirements.txt
+```
+
+**Streamlit** (one process serves the page and the API at `/api`):
+
+```bash
+streamlit run app.py
+```
+
+**Standalone web deployment** (for example behind TLS at `portal.yourcompany.ae`):
+
+```bash
+uvicorn verifydesk.server:app --host 0.0.0.0 --port 8000 --proxy-headers
+```
+
+The SQLite database is created at `data/verifydesk.db`. On Streamlit Community Cloud the file system is temporary, so sandbox data resets when the app restarts.
+
+## Configuration
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `VERIFYDESK_MODE` | `sandbox` | `sandbox`: demo personas, fictional data, reset button. `production`: password sign-in only, no demo data, no API docs |
+| `DATABASE_URL` | `sqlite:///data/verifydesk.db` | PostgreSQL or Supabase: `postgresql://user:pass@host:5432/db` (install `requirements-optional.txt`) |
+| `VERIFYDESK_BOOTSTRAP_ADMIN_EMAIL` / `_PASSWORD` | unset | Creates the first admin in an empty production database |
+| `VERIFYDESK_REQUIRE_INDEPENDENT_VERIFIER` | `1` | The callback must be made by someone other than the person who logged the request |
+| `VERIFYDESK_SESSION_HOURS` | `8` | Session lifetime |
+| `VERIFYDESK_AI_TRIAGE` | `0` | `1` adds an optional Claude-written summary to triage (needs `anthropic` and `ANTHROPIC_API_KEY`). It is labelled advisory and never changes the score or the workflow |
+| `VERIFYDESK_BACKUP_KEY` | unset | Fernet key for encrypted snapshots |
+
+Keep secrets in your host's secret manager, never in the repository.
+
+## Live Sandbox Mode
+
+The default mode is meant for portfolio visitors. The rules, sessions and audit chain are real; the suppliers, people and IBANs are fictional, and the IBANs are synthetic numbers that pass the checksum. Sign in as a persona from the page:
+
+- **Lina** logs requests. **Alex** makes callbacks. **Sam** and **Noor** approve. **Priya** is the admin.
+- Try approving as Alex, or calling the API directly without the CSRF header: the server answers 403.
+- VR-1001 asks to pay Dune Logistics into Cedar's IBAN (duplicate); VR-1004 comes from the look-alike `cedar-0ffice.ae`.
+
+Never enter real bank or personal details in the sandbox.
+
+## Encrypted daily snapshots
+
+```bash
+python -m verifydesk.backup keygen
+```
+
+Store the key in a secret manager as `VERIFYDESK_BACKUP_KEY`, then schedule a daily snapshot with cron, a systemd timer or your platform's scheduler:
+
+```bash
+python -m verifydesk.backup create --dir /var/backups/verifydesk --keep 30
+```
+
+Each snapshot is encrypted (Fernet), excludes live session tokens, and records the audit-chain head. `verify <file>` re-checks the whole chain inside the snapshot; `restore <file>` only writes into an empty database and refuses a snapshot whose chain is broken. Copy snapshots to separate storage.
+
+## Supplier master import
+
+Admins can paste a CSV exported from SAP, Oracle, Zoho Books, Tally, QuickBooks or any ERP:
+
+```
+code,name,trn,domain,contact_name,contact_phone,contact_email,iban
+```
+
+Each row is validated (IBAN checksum, 15-digit TRN starting `100`, duplicate IBANs) in its own savepoint. Existing suppliers are never overwritten by an import.
+
+## Tests
+
+```bash
+python -m pip install -r requirements-dev.txt
+```
+
+```bash
+python -m pytest
+```
+
+70 tests cover IBAN, TRN and look-alike rules; maker-checker bypass attempts (403), including users promoted to checker after they logged or verified a request; CSRF; the kill-switch (423); stale versions (409); duplicate IBANs; payment holds; rollback; the append-only triggers and tamper detection; concurrent approvals (exactly one wins), concurrent intake and 200 parallel audit appends; exports; and snapshot encryption, retention and restore.
+
+## Architecture
+
+```
+app.py                 Streamlit entry: st.App serves streamlit_ui.py and mounts the API at /api
+streamlit_ui.py        embeds verifydesk.html full width
+verifydesk.html        portal: executive guide plus the signed-in workspace (no external scripts)
+verifydesk/server.py   standalone FastAPI app: portal at /, API at /api, security headers
+verifydesk/api.py      routes, sessions (HttpOnly cookie + CSRF double submit), login throttle
+verifydesk/services.py every business rule, run inside one write transaction
+verifydesk/db.py       SQLAlchemy schema; SQLite (WAL, BEGIN IMMEDIATE) or PostgreSQL (advisory lock)
+verifydesk/audit.py    hash chain: event_hash = SHA-256(prev_hash + canonical JSON)
+verifydesk/uae.py      UAE IBAN, bank codes, TRN, domain similarity
+verifydesk/triage.py   rule-based risk signals; optional AI summary
+verifydesk/export.py   JSON bundle and executive PDF
+verifydesk/backup.py   encrypted snapshots
+```
 
 ## Limitations
 
-The workflow remains browser-only. Roles are not authenticated, approvals are simulated, and activity logs are editable. There is no banking connection, real call, payment execution, shared database or audit-grade retention. Browser refresh or iframe reload resets the scenario. The app contains no real supplier data. Never enter personal, confidential or banking information. This app demonstrates a process and does not guarantee prevention of fraud.
+VerifyDesk is a portfolio project, not a certified or audited product, and no customer deployment or measured fraud reduction is claimed.
 
-A production system would require authenticated users with MFA, server-side authorisation, protected supplier onboarding, append-only audit records, concurrency controls, secure retention and independent security testing.
-
-## Run locally (optional)
-
-Python 3.12 recommended:
-
-```sh
-python -m pip install -r requirements.txt
-python -m streamlit run app.py
-```
-
-## Portfolio description
-
-An AI-assisted prototype exploring supplier bank-detail verification. The project compares requests against saved supplier records, highlights review signals, records simulated independent verification and requires a separate demo approver. Includes a request inbox, fictional scenario creation and JSON activity export. Learn and explain the workflow before presenting it as your portfolio work. No customer deployment or measured fraud reduction is claimed.
-
-## Interface v2
-Created by Anjalo Theophine Wilson · Independent project demo.
-Interactive status cards filter requests; review progress updates after decisions; the four-step walkthrough explains the process.
+- No multi-factor authentication or SSO yet; add both before real use.
+- The login throttle is per process. Use a shared store or the edge proxy when running several workers.
+- The audit chain is tamper-evident, not tamper-proof: a database superuser can still rewrite it, but the verifier and any earlier export or snapshot will show the break. Anchor chain heads externally for stronger guarantees.
+- The bank-code table is a reference list to confirm against the current CBUAE register; unknown codes produce a warning, not an error.
+- The TRN check is a format check only; confirm registrations with the FTA.
+- No bank, payment, telephone or e-mail integration: callbacks are made by people and recorded here.
+- PostgreSQL support (advisory lock, append-only trigger) is implemented but has not yet been run against a live PostgreSQL or Supabase server; the test suite uses SQLite.
+- No independent penetration test has been carried out.

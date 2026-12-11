@@ -1,0 +1,8 @@
+[browser]
+gatherUsageStats = false
+
+[server]
+headless = true
+# Streamlit's own CORS and XSRF protection stay ON (the defaults); see docs/ARCHITECTURE_AUDIT.md.
+enableCORS = true
+enableXsrfProtection = true

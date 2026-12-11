@@ -1,1 +1,9 @@
+# Runtime (Python 3.12). Pinned so Streamlit Community Cloud and Docker builds are reproducible.
 streamlit==1.67.0
+fastapi==0.167.0
+starlette==1.10.0
+uvicorn==0.56.0
+pydantic==2.14.4
+SQLAlchemy==2.1.10
+fpdf2==2.9.0
+cryptography==51.0.1

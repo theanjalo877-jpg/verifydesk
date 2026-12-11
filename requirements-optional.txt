@@ -1,0 +1,4 @@
+# PostgreSQL / Supabase (set DATABASE_URL=postgresql://...)
+psycopg[binary]>=3.2,<4
+# Optional AI-assisted triage summary (set VERIFYDESK_AI_TRIAGE=1 and ANTHROPIC_API_KEY)
+anthropic>=1.0,<2

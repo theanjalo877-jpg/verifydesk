@@ -1,148 +1,773 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VerifyDesk · Supplier verification</title><meta name="description" content="Cybersecurity portfolio prototype. Independent supplier checks and two-person approval with fictional data."><style>:root{--ink:#262930;--muted:#747971;--purple:#484064;--line:#e1e4da;--paper:#f7f8f2}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px Arial,Helvetica,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #9685d5;outline-offset:3px}aside{position:fixed;width:244px;inset:0 auto 0 0;padding:32px 22px;background:#eeeee7;border-right:1px solid var(--line);display:flex;flex-direction:column}.brand{display:flex;gap:9px;align-items:center;font-size:25px;font-weight:800;letter-spacing:-1px;text-decoration:none;color:var(--ink)}.brand b{display:grid;place-items:center;background:var(--purple);color:#dfff9b;width:33px;height:36px;border-radius:7px;font-size:22px}.brand span{color:var(--purple);margin-left:-8px}.workspace{margin:43px 10px 25px;font-size:10px;letter-spacing:1.4px;color:var(--muted)}.workspace strong{display:block;font-size:13px;letter-spacing:0;color:var(--ink);margin-top:12px}nav{display:grid;gap:8px}nav button{background:none;border:0;border-radius:6px;padding:15px 10px;text-align:left;color:#686d64;font-size:12px}nav button.active{background:#fff;color:var(--purple);font-weight:bold;box-shadow:0 1px 3px #0001}.sidefoot{margin-top:auto;padding:12px;font-size:12px;color:#536741}.sidefoot p{color:var(--muted);line-height:1.8}.sidefoot small{display:block;border-top:1px solid #d8dccf;padding-top:20px;margin-top:24px;color:var(--muted);font-size:10px}.shell{margin-left:244px}header{display:flex;align-items:center;justify-content:space-between;padding:22px 36px;background:#fffef9;border-bottom:1px solid var(--line);font-size:11px;color:var(--muted)}header b{font-weight:normal;color:var(--ink)}select{padding:10px;border:1px solid #d9ddd1;background:white;border-radius:5px;color:var(--ink)}header select{margin-left:10px;font-size:12px}.demo{padding:11px 36px;background:#eef1e3;color:#626a53;font-size:10px;line-height:1.6}.demo b{border:1px solid #a1ac8b;padding:2px 5px;border-radius:3px;font-size:9px;margin-right:9px}main{padding:34px 36px;max-width:1500px;margin:auto;min-height:calc(100vh - 175px)}.title{display:flex;justify-content:space-between;align-items:center;gap:20px}.eyebrow{font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:var(--purple);font-weight:bold}h1{font-size:32px;letter-spacing:-1px;margin:11px 0}h2{font-size:21px;letter-spacing:-.5px;margin:8px 0}h3{font-size:14px;margin:0}p{line-height:1.7}.subtitle{color:var(--muted);font-size:13px;margin:8px 0 0}.primary,.secondary,.danger{border-radius:5px;padding:12px 16px;font-size:12px;font-weight:600}.primary{border:1px solid var(--purple);background:var(--purple);color:#fff}.secondary{border:1px solid #d4d9ca;background:#fff;color:#50574a}.danger{background:#fff4f0;border:1px solid #edd1c7;color:#a35640}.metrics{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border:1px solid var(--line);border-radius:8px;margin:28px 0}.metric{padding:22px;border-right:1px solid var(--line)}.metric:last-child{border:0}.metric span{font-size:12px;color:var(--muted);display:block}.metric strong{display:block;font-size:31px;font-weight:500;letter-spacing:-1px;margin-top:12px}.work{display:grid;grid-template-columns:minmax(280px,.85fr) minmax(410px,1.45fr);gap:23px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}.paneltitle{padding:20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.paneltitle small{color:var(--muted);font-size:10px}.filters{padding:14px;display:grid;gap:8px;grid-template-columns:1fr 125px;border-bottom:1px solid var(--line)}.filters input{min-width:0;border:1px solid var(--line);border-radius:5px;padding:10px;font-size:11px}.filters select{font-size:10px}.request{width:100%;text-align:left;padding:20px;background:white;border:0;border-left:3px solid transparent;border-bottom:1px solid var(--line)}.request.selected{border-left-color:var(--purple);background:#f4f3f8}.request:hover{background:#f6f6f9}.request-top{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:12px}.request small{font-size:10px;color:var(--muted)}.request strong{display:block;font-size:14px;margin-bottom:9px}.request p{font-size:11px;color:var(--muted);margin:0}.badge{display:inline-block;font-size:9px;padding:5px 7px;border-radius:4px;background:#f8e9e1;color:#a16b4b;white-space:nowrap}.badge.approved{background:#e8f1dc;color:#53732e}.badge.awaiting{background:#eee9f9;color:#71598c}.badge.rejected{background:#eee;color:#666}.hint{font-size:11px;color:var(--muted);padding:19px;line-height:1.7}.detailtop{padding:24px 23px 0;display:flex;justify-content:space-between;gap:12px}.detailtop small{font-size:10px;color:var(--muted)}.detailbody{padding:0 23px 24px}.steps{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:20px 0;color:#6c7561;font-size:10px;gap:8px}.signal{background:#fff5eb;border:1px solid #f0deca;border-radius:6px;padding:14px;margin:20px 0;color:#8a6540;font-size:12px}.signal ul{padding-left:17px;margin:8px 0;line-height:1.8}.signal small{font-size:10px;color:#8b7a66}.compare{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:23px 0}.compare>div+div{border-left:1px solid var(--line);padding-left:20px}.label{font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);display:block;margin:0 0 14px}.field{margin:0 0 14px;word-break:break-word}.field small{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}.field strong{font-size:12px;font-weight:500}.message{background:#f6f7f1;padding:15px;border-radius:5px;font-size:12px;line-height:1.7}.action{border-top:1px solid var(--line);padding-top:20px;margin-top:23px}.action p{font-size:12px;color:var(--muted)}.check{display:flex;gap:9px;align-items:flex-start;font-size:12px;line-height:1.6;margin:16px 0}.check input{accent-color:var(--purple);margin-top:3px}.action textarea{width:100%;min-height:78px;padding:12px;border:1px solid #d8ddce;border-radius:5px;resize:vertical;font-size:12px}.buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.error{color:#a44732!important;font-size:12px}.closed{background:#edf4e4;padding:16px;border-radius:5px;font-size:12px;line-height:1.8}.audit{border-top:1px solid var(--line);margin-top:22px;padding-top:20px}.audit summary{cursor:pointer;font-size:12px;font-weight:600}.event{margin-top:18px;padding-left:13px;border-left:2px solid #d7d2e3;font-size:11px}.event strong{display:block}.event small{display:block;color:var(--muted);margin:6px 0}.event p{margin:6px 0}.empty{padding:35px;text-align:center;color:var(--muted);font-size:13px}.tools{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}footer{padding:20px 36px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:10px;color:var(--muted);gap:12px}dialog{max-width:500px;width:calc(100% - 32px);padding:25px;border:1px solid var(--line);border-radius:10px;color:var(--ink)}dialog::backdrop{background:#24263166}.dialogtitle{display:flex;justify-content:space-between;align-items:center}.dialogtitle button{border:0;background:none;font-size:27px}dialog p{font-size:12px;color:var(--muted)}dialog label:not(.check){display:block;font-size:12px;margin:17px 0}dialog label:not(.check)>input,dialog select,dialog textarea{display:block;width:100%;padding:11px;margin-top:7px;border:1px solid var(--line);border-radius:5px}dialog textarea{min-height:75px}#toast{position:fixed;right:20px;bottom:20px;padding:15px 20px;background:var(--purple);color:#fff;border-radius:7px;display:none;font-size:12px;max-width:85vw}.directory{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:28px 0}.supplier{padding:24px}.supplier h2{font-size:18px;margin-bottom:24px}.about{max-width:850px}.about section{padding:25px;margin:25px 0;background:#fff;border:1px solid var(--line);border-radius:8px}.about p,.about li{color:#646c5e;font-size:14px;line-height:1.9}.callout{background:#edf1e4;padding:18px;border-left:3px solid #a8b68c;font-size:12px;line-height:1.8}@media(max-width:1100px){aside{width:200px;padding:25px 14px}.shell{margin-left:200px}.work{grid-template-columns:1fr}.directory{grid-template-columns:1fr}main{padding:28px 24px}}@media(max-width:650px){aside{position:static;width:100%;padding:17px;border-right:0}.workspace,.sidefoot{display:none}nav{display:flex;margin-top:16px;gap:4px}nav button{flex:1;padding:11px 6px;font-size:10px}.shell{margin:0}header{padding:15px;font-size:10px;gap:7px}header select{font-size:10px;margin-left:3px;padding:8px}.demo{padding:10px 16px;font-size:9px}main{padding:25px 16px}.title{align-items:flex-start}.title button{font-size:10px;padding:10px;margin-top:22px;white-space:nowrap}h1{font-size:27px}.subtitle{font-size:12px}.metrics{grid-template-columns:1fr 1fr}.metric{padding:18px;border-bottom:1px solid var(--line)}.metric:nth-child(2){border-right:0}.filters{grid-template-columns:1fr}.detailtop{padding:20px 17px 0}.detailbody{padding:0 17px 20px}.compare{gap:12px}.compare>div+div{padding-left:12px}.detailtop h2{font-size:18px}.steps{font-size:9px}footer{flex-direction:column;padding:18px}}
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VerifyDesk · Supplier bank-change control for UAE finance teams</title>
+<meta name="description" content="Maker-checker verification of supplier IBAN changes with independent callbacks, UAE IBAN and TRN validation and a hash-chained audit trail.">
+<style>
+:root{--navy:#0d2630;--navy2:#102c37;--teal:#153b47;--teal2:#1d4a57;--mint:#65d8bc;--mint2:#9eebd5;--mint3:#d9f6ec;--paper:#f1f5f5;--card:#fff;--ink:#172c36;--muted:#5f7880;--line:#dbe6e7;--warn:#b5772d;--warnbg:#fff6e8;--bad:#9b4c45;--badbg:#fbeae7;--good:#196b4c;--goodbg:#ddf4e9;--blue:#46648e;--bluebg:#e8eefb;--r:16px;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #58b7a3;outline-offset:3px}
+a{color:#1d7a68}
+h1,h2,h3{letter-spacing:-.02em;line-height:1.15;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#1d7a68}
+.btn{border:0;border-radius:11px;padding:12px 18px;font-weight:650;font-size:14px;transition:transform .18s var(--ease),box-shadow .18s,background .18s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--mint2);color:#103b39;box-shadow:0 6px 20px #65d8bc33}
+.btn.dark{background:var(--teal);color:#e9f7f3}
+.btn.ghost{background:#fff;border:1px solid var(--line);color:#2d4c55}
+.btn.danger{background:var(--badbg);border:1px solid #efcfc7;color:var(--bad)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:30px;padding:4px 10px;font-size:11.5px;font-weight:650;white-space:nowrap;background:var(--warnbg);color:#8a5a22}
+.badge.awaiting{background:var(--bluebg);color:var(--blue)}.badge.approved{background:var(--goodbg);color:var(--good)}
+.badge.rejected{background:#eef1f2;color:#5c6b70}.badge.frozen{background:#e3ecf7;color:#2c4f7c}
+.risk{border-radius:30px;padding:3px 9px;font-size:11px;font-weight:700;letter-spacing:.04em}
+.risk.Low{background:var(--goodbg);color:var(--good)}.risk.Elevated{background:var(--warnbg);color:#8a5a22}.risk.High{background:var(--badbg);color:var(--bad)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;word-break:break-all}
+.muted{color:var(--muted)}
 
-.detailtop{align-items:flex-start}
+/* top bar */
+.top{position:sticky;top:0;z-index:40;background:#0d2630e6;backdrop-filter:blur(12px);border-bottom:1px solid #ffffff12;color:#e5f2f4}
+.top .wrap{display:flex;align-items:center;gap:18px;height:62px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:21px;letter-spacing:-.04em;color:#fff;text-decoration:none;background:none;border:0;padding:0}
+.brand b{display:grid;place-items:center;width:31px;height:33px;border-radius:9px;background:var(--mint);color:#103b39;font-size:19px}
+.brand span{color:var(--mint)}
+.top nav{display:flex;gap:2px;margin-left:auto;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.top nav button{background:none;border:0;color:#b6cdd2;padding:9px 12px;border-radius:9px;font-size:13.5px;white-space:nowrap}
+.top nav button:hover{background:#ffffff10;color:#fff}.top nav button.active{color:var(--mint2);background:#ffffff12}
+.who{display:flex;align-items:center;gap:10px;font-size:12.5px;white-space:nowrap}
+.who .chip{background:#ffffff14;border:1px solid #ffffff22;padding:6px 10px;border-radius:30px}
+.modebar{background:#e1efe9;color:#2f5f55;font-size:12.5px;padding:8px 0;border-bottom:1px solid #cfe3db}
+.modebar .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.modebar b{background:#fff;border:1px solid #a9cfc1;border-radius:6px;padding:1px 7px;font-size:11px;letter-spacing:.08em}
+.modebar.prod{background:#e7edf6;color:#2c4f7c;border-color:#d2deee}
+.modebar.frozen{background:#fbe5e1;color:#8c3b33;border-color:#efc5bd}
 
-/* VerifyDesk studio edition */
-:root{--ink:#172c36;--muted:#667c84;--purple:#136d70;--line:#dbe6e7;--paper:#f1f5f5}body{font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:14px}aside{background:#102c37;color:#edf7f5;width:238px;border:0;padding:32px 20px}.brand{color:#fff;font-size:25px}.brand b{background:#65d8bc;color:#103b39;border-radius:11px;box-shadow:0 4px 20px #65d8bc25}.brand span{color:#65d8bc}.workspace{color:#9eb6bf;font-size:10px;line-height:1.7}.workspace strong{color:#e5f2f4}nav button{color:#b5cbd0;border-radius:10px;padding:16px 13px;font-size:12px;transition:background .2s,transform .2s}nav button:hover{background:#23424c;transform:translateX(3px)}nav button.active{background:#284b53;color:#b5f4df;box-shadow:inset 3px 0 #65d8bc}.sidefoot{color:#8de2ca}.sidefoot p,.sidefoot small{color:#a1b8c0}.sidefoot small{border-color:#31505a;line-height:1.7}.shell{margin-left:238px}header{background:#ffffffd9;padding:19px 32px;font-size:12px}.demo{background:#e3eeeb;color:#426c64;font-size:11px;padding:10px 32px}main{padding:30px 32px;max-width:1600px}.title{background:#153b47;border-radius:20px;padding:30px;color:#fff;position:relative;overflow:hidden}.title:after{content:'';position:absolute;right:130px;top:-80px;width:260px;height:260px;border:40px solid #ffffff05;border-radius:50%;pointer-events:none}.title .eyebrow{color:#8be4cf}.title h1{font-size:clamp(25px,2.8vw,38px);font-weight:650;letter-spacing:-1.4px}.title .subtitle{color:#b8ced4;max-width:490px;line-height:1.8}.title .primary{background:#9eebd5;color:#163c3d;border:0;z-index:1}.primary,.secondary,.danger{border-radius:9px;padding:13px 17px;transition:transform .15s,box-shadow .15s}.primary:hover,.secondary:hover,.danger:hover{transform:translateY(-2px);box-shadow:0 5px 14px #173c3b18}button:active{transform:scale(.98)!important}.metrics{background:transparent;border:0;gap:14px;margin:22px 0}.metric{background:#fff;border:1px solid var(--line)!important;border-radius:14px;text-align:left;position:relative;box-shadow:0 4px 16px #19364004;transition:transform .2s,border-color .2s}.metric:hover{transform:translateY(-3px);border-color:#218c82!important}.metric strong{font-size:34px;font-weight:600}.metric em{position:absolute;right:20px;bottom:23px;width:29px;height:29px;border-radius:50%;display:grid;place-items:center;background:#e8f4f0;color:#277c6c;font-style:normal}.metric[aria-pressed=true]{box-shadow:0 0 0 2px #278b7e}.work{gap:20px;grid-template-columns:minmax(250px,.8fr) minmax(400px,1.4fr)}.panel{border-radius:16px;box-shadow:0 6px 24px #14354404}.paneltitle{padding:21px}.request{padding:22px 18px;transition:background .2s}.request.selected{background:#eaf5f1;border-left-color:#258c78}.request:hover{background:#f0f7f5}.badge{border-radius:20px;font-size:10px;padding:6px 9px}.badge.awaiting{background:#e8eefb;color:#46648e}.badge.approved{background:#ddf4e9;color:#196b4c}.badge.rejected{background:#fbe9e7;color:#9b4c45}.detailtop{padding:25px 24px 0}.detailtop h2{font-size:23px;margin-top:10px}.detailbody{padding:0 24px 24px}.steps{gap:10px;align-items:center;padding:24px 0}.steps span{flex:1;display:flex;gap:7px;align-items:center;line-height:1.5;font-size:11px}.steps i{font-style:normal;display:grid;place-items:center;min-width:26px;height:26px;border:1px solid #cbdadf;border-radius:50%;background:#f0f5f6;color:#6b818b}.steps .done i{background:#d9f3e7;color:#167257;border-color:#a5dcc7}.steps .done{color:#1d6e59}.signal{background:#fff9ed;border-color:#efe1c2;border-radius:12px;padding:17px}.compare{gap:16px}.compare>div{background:#f5f8f8;border:1px solid #e6edee;border-radius:12px;padding:16px}.compare>div+div{padding-left:16px}.field small{font-size:11px}.field strong{font-size:13px;line-height:1.6}.label{font-size:10px;font-weight:600}.message{background:#f2f6f6;border-radius:11px;font-size:13px}.action textarea{border-radius:10px;min-height:95px;line-height:1.7}.check{background:#f0f7f4;padding:13px;border-radius:9px}.closed{background:#e2f5eb;border:1px solid #b9e0cb;border-radius:12px}.closed.rejected{background:#fff1ed;border-color:#efcfc7}.event{border-left-color:#9bcbbf;padding-left:18px}.audit summary{padding:5px 0}footer{font-size:11px;line-height:1.7;background:#fff}footer strong{color:#22474d}#toast{background:#163e44;box-shadow:0 12px 40px #102c3733;border:1px solid #5a9d91;border-radius:13px;padding:18px 24px;z-index:99;animation:slidein .25s ease}dialog{border:0;border-radius:20px;padding:28px;box-shadow:0 25px 100px #102c3740}dialog::backdrop{background:#102c3780;backdrop-filter:blur(4px)}.insight{display:flex;gap:20px;align-items:center;background:white;border:1px solid var(--line);padding:20px 24px;border-radius:15px;margin:0 0 22px}.ring{width:66px;height:66px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#288e7d var(--progress),#e6efed 0)}.ring b{width:51px;height:51px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:18px}.insight p{margin:4px 0 0;font-size:12px;color:var(--muted)}.insight .secondary{margin-left:auto;white-space:nowrap}.learn-steps{display:grid;gap:12px;margin:22px 0}.learn-step{background:#f0f6f4;border:1px solid #deebe5;border-radius:12px;padding:16px}.learn-step strong{color:#20695b}.learn-step p{margin-bottom:0;line-height:1.8}.learn-step.current{border-color:#398c78;box-shadow:inset 3px 0 #398c78}.learn-nav{display:flex;justify-content:space-between;align-items:center;gap:10px}.learn-nav span{color:var(--muted);font-size:12px}.detailbody{animation:slidein .25s ease}.about section{border-radius:15px}.supplier{transition:transform .2s}.supplier:hover{transform:translateY(-4px)}@keyframes slidein{from{opacity:.2;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}@media(max-width:1100px){aside{width:200px}.shell{margin-left:200px}.work{grid-template-columns:1fr}}@media(max-width:650px){aside{width:100%;padding:18px}.shell{margin:0}main{padding:20px 14px}.title{padding:22px;display:block}.title button{margin-top:18px}.title h1{font-size:28px}.metrics{gap:10px}.metric{padding:16px}.metric em{right:14px;bottom:20px}.insight{padding:16px;gap:13px;flex-wrap:wrap}.insight .secondary{margin-left:79px}.compare{grid-template-columns:1fr}.compare>div+div{border-left:1px solid #e6edee}.detailtop{padding:21px 17px 0}.detailbody{padding:0 17px 20px}.steps span{font-size:10px}.steps i{min-width:22px;height:22px}header{padding:16px}.demo{padding:10px 16px}.detailtop h2{font-size:20px}footer{padding:20px}}
+/* hero zoom-parallax */
+.hero{position:relative;height:230vh;background:var(--navy)}
+.hero-stage{position:sticky;top:0;height:100vh;overflow:hidden;color:#f6f3e8;isolation:isolate}
+.hero-photo{position:absolute;inset:-4%;background:#143b3d center/cover no-repeat;transform-origin:62% 55%;will-change:transform,filter;z-index:-3}
+.hero-shade{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#0d2630 0%,#0d2630e8 32%,#0d263055 70%,#0d263030);will-change:opacity}
+.hero-grid{position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#65d8bc12 1px,transparent 1px),linear-gradient(90deg,#65d8bc12 1px,transparent 1px);background-size:56px 56px;transform:perspective(700px) rotateX(58deg) translateY(30%);transform-origin:50% 100%;opacity:0;will-change:opacity,transform;mask-image:linear-gradient(to top,#000 10%,transparent 75%)}
+.hero-copy{position:absolute;left:clamp(18px,6vw,90px);top:50%;transform:translateY(-50%);max-width:640px;will-change:transform,opacity}
+.hero h1{font-size:clamp(46px,7.6vw,112px);font-weight:760;letter-spacing:-.075em;line-height:.95}
+.word-v{display:inline-block;width:.64em;height:.73em;vertical-align:baseline}.word-v svg{display:block;width:100%;height:100%;overflow:visible}.word-v path{fill:currentColor}
+.hero .credit{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#d4e6dd;margin:16px 0 10px;font-weight:700}
+.hero .lede{font-size:clamp(17px,1.7vw,22px);color:#dce7df;max-width:34ch;margin:0 0 26px}
+.hero .ctas{display:flex;gap:10px;flex-wrap:wrap}
+.hero-chapters{position:absolute;right:clamp(18px,6vw,80px);bottom:12vh;display:grid;gap:10px;width:min(380px,40vw)}
+.chapter{background:#0d2630b3;border:1px solid #ffffff1f;border-radius:14px;padding:14px 16px;backdrop-filter:blur(8px);opacity:0;transform:translateY(24px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.chapter.on{opacity:1;transform:none}.chapter strong{color:var(--mint2);display:block;font-size:14px}.chapter span{font-size:13px;color:#c9dcd9}
+.scroll-cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:11px;letter-spacing:.2em;color:#9fc3bc;text-transform:uppercase}
 
-/* Lightweight motion, no external animation libraries. */
-.motion-art{width:210px;flex:0 0 210px;text-align:center;position:relative;z-index:1;color:#b9ded9}.motion-art svg{width:100%;height:auto;display:block}.motion-art small{font-size:10px;letter-spacing:.7px}.motion-path{stroke-dasharray:5 9;animation:flow 3s linear infinite}.motion-shield{transform-origin:105px 58px;animation:floatshield 4s ease-in-out infinite}.motion-halo{transform-origin:105px 58px;animation:halo 3s ease-in-out infinite}.motion-check{stroke-dasharray:38;stroke-dashoffset:0;animation:drawcheck 1s ease-out both}.motion-control{border:1px solid #42616b;background:#173f49;color:#c4e6df;padding:9px 12px;border-radius:8px;font-size:11px;margin-top:14px;cursor:pointer}.metric{animation:arrive .45s ease-out both}.metric:nth-child(2){animation-delay:50ms}.metric:nth-child(3){animation-delay:100ms}.metric:nth-child(4){animation-delay:150ms}.closed{animation:arrive .35s ease-out}.closed .decision-icon{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff9;margin-right:9px;vertical-align:middle;animation:decision .4s ease-out}.learn-step{animation:arrive .25s ease-out}.steps .done i{animation:decision .35s ease-out}dialog[open]{animation:arrive .25s ease-out}.motion-off *,.motion-off *:before,.motion-off *:after{animation:none!important;transition:none!important}.motion-off .motion-check{stroke-dashoffset:0}.motion-off .motion-path{stroke-dasharray:none}@keyframes flow{to{stroke-dashoffset:-56}}@keyframes floatshield{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}@keyframes halo{0%,100%{opacity:.35;transform:scale(.95)}50%{opacity:.7;transform:scale(1.05)}}@keyframes drawcheck{from{stroke-dashoffset:38}to{stroke-dashoffset:0}}@keyframes arrive{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}@keyframes decision{from{opacity:.3;transform:scale(.8)}to{opacity:1;transform:scale(1)}}@media(max-width:1200px){.motion-art{width:140px;flex-basis:140px}.title{gap:15px}}@media(max-width:650px){.motion-art{width:170px;margin:20px auto 0}.title{display:flex;flex-wrap:wrap}.title>div:first-child{width:100%}.title .primary{margin:0}.motion-control{margin:8px 0 0}header{flex-wrap:wrap}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.motion-path{stroke-dasharray:none}.motion-check{stroke-dashoffset:0}}
-.mobile-motion{display:none}@media(max-width:650px){.mobile-motion{display:inline-block;margin:0 8px 4px 0;background:#fff;color:#245b53;border-color:#b2cec4}}
-.project-credit{font-size:14px;color:#a6e3d2;margin:8px 0 12px;line-height:1.5}main{max-width:none}body{font-size:15px}.subtitle{font-size:14px}.field strong{font-size:14px}.request p{font-size:12px}.action p,.check{font-size:13px}@media(max-width:650px){.project-credit{font-size:12px}}
-.side-journey{margin:22px 0 18px;padding:17px 10px;background:linear-gradient(145deg,#214650,#14323d);border:1px solid #365b65;border-radius:14px}.journey-label{font-size:9px;letter-spacing:1.2px;color:#99c9c0;text-align:center}.side-journey svg{display:block;width:100%;max-width:205px;margin:10px auto 3px}.journey-flow{animation:flow 3s linear infinite}.journey-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}.journey-actions button{border:0;border-radius:7px;background:transparent;color:#9ccec4;font-size:10px;padding:8px 2px;line-height:1.9;transition:background .2s,transform .2s}.journey-actions button strong{font-size:10px;color:#e0f3ee}.journey-actions button:hover{background:#37616a;transform:translateY(-3px)}.side-journey p{font-size:10px;line-height:1.6;text-align:center;color:#a2c1c6;margin:8px 0 0}aside{overflow-y:auto}.sidefoot{padding-top:8px}.workspace{margin-top:28px;margin-bottom:20px}@media(max-height:750px) and (min-width:651px){aside{padding-top:20px}.workspace{margin:18px 10px 12px}.side-journey{margin:15px 0;padding:10px}.side-journey svg{max-height:50px}.sidefoot p{margin:6px 0}.sidefoot{margin-top:0}nav button{padding:12px 10px}}@media(max-width:650px){.side-journey{display:none}}@media(prefers-reduced-motion:reduce){.journey-flow{animation:none}}
+/* sections */
+.sec{padding:clamp(64px,9vw,120px) 0;position:relative}
+.sec.dark{background:var(--navy2);color:#e6f1f2}.sec.dark .eyebrow{color:var(--mint)}.sec.dark .muted{color:#a8c1c7}
+.sec h2{font-size:clamp(30px,4vw,52px);margin:12px 0 16px;font-weight:720}
+.sec .intro{font-size:18px;max-width:62ch;color:var(--muted)}.sec.dark .intro{color:#b9cfd4}
+.reveal{opacity:0;transform:translateY(28px) scale(.985);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.zoomcard{transform-origin:50% 80%;will-change:transform}
 
-/* Editorial masthead and task handoff */
-.title.masthead{position:relative;isolation:isolate;min-height:264px;align-items:center;overflow:hidden;padding:34px clamp(20px,4vw,55px);background:#102b31}
-.title.masthead::before,.title.masthead::after{content:"";position:absolute;pointer-events:none;inset:0;z-index:-1}
-.title.masthead::before{background:radial-gradient(at 77% 40%,#62705c 0,transparent 59%),#143b3d}
-.title.masthead::after{background:linear-gradient(90deg,#102b31 0%,#102b31ee 27%,#102b3140 71%,#102b3120)}
-.desk-photo{position:absolute;inset:0 0 0 26%;width:74%;height:100%;object-fit:cover;object-position:center 56%;z-index:-1;animation:desk-settle 1.7s cubic-bezier(.2,.72,.25,1) both}
-@keyframes desk-settle{from{transform:scale(1.07);opacity:.52}to{transform:scale(1);opacity:1}}
-.masthead h1{font-size:clamp(48px,6.8vw,108px);letter-spacing:-.082em;line-height:1;margin:0;color:#f6f3e8}
-.word-v{display:inline-block;vertical-align:baseline;width:.64em;height:.73em}
-.word-v svg{display:block;width:100%;height:100%;overflow:visible}
-.word-mark path{fill:currentColor}
-.masthead .project-credit{color:#e9efe4;font-size:10px;text-transform:uppercase;letter-spacing:.18em;margin:15px 0 13px;font-weight:680;animation:credit-in .75s .5s ease-out both}
-@keyframes credit-in{from{opacity:0;filter:blur(4px);transform:translateY(6px)}to{opacity:1;filter:none;transform:none}}
-.masthead .subtitle{color:#dce7df;margin:0;max-width:38ch}
-.inbox-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 12px}
-.handoff{background:#eef5ed;border:1px solid #d6e6d8;padding:12px 14px;border-radius:10px;margin:0 0 14px;color:#244438}
-.handoff p{margin:5px 0 0}.handoff button{margin-top:9px}
-@media(max-width:650px){.title.masthead{min-height:232px}.desk-photo{inset:0 0 0 15%;width:85%}.title.masthead::after{background:linear-gradient(90deg,#102b31f5,#102b317d)}}
-.masthead:not(.intro) :is(.desk-photo,.word-v,.word-mark path,.project-credit),.motion-off .desk-photo,.motion-off .word-v,.motion-off .word-mark path,.motion-off .project-credit{animation:none!important}
-</style></head><body>
-<aside><div class="brand"><b aria-hidden="true">V</b> VerifyDesk<span>.</span></div><div class="workspace">INDEPENDENT PROJECT DEMO<strong>Finance security lab</strong></div><nav><button data-view="inbox" class="active">▤ &nbsp; Verification inbox</button><button data-view="directory">▦ &nbsp; Supplier directory</button><button data-view="about">ⓘ &nbsp; About this project</button></nav><section class="side-journey" aria-label="Explore the verification workflow"><div class="journey-label">THE VERIFICATION PATH</div><svg viewBox="0 0 180 70" fill="none" aria-hidden="true"><path class="journey-flow" d="M24 35H156" stroke="#4d9c91" stroke-width="2" stroke-dasharray="4 7"/><circle cx="24" cy="35" r="18" fill="#234b55" stroke="#6ebdae"/><path d="M17 29h14m-14 6h14m-14 6h9" stroke="#b9eadb" stroke-width="2"/><path d="m90 14 18 7v16c0 11-12 18-18 21-6-3-18-10-18-21V21Z" fill="#234b55" stroke="#8edec7"/><path d="m82 35 6 6 11-13" stroke="#b9eadb" stroke-width="2"/><circle cx="156" cy="35" r="18" fill="#234b55" stroke="#6ebdae"/><path d="m148 35 5 5 10-11" stroke="#b9eadb" stroke-width="2"/></svg><div class="journey-actions"><button data-guide-step="1">01<br><strong>Compare</strong></button><button data-guide-step="2">02<br><strong>Confirm</strong></button><button data-guide-step="3">03<br><strong>Review</strong></button></div><p>Tap a step to explore how it works.</p></section><div class="sidefoot">● &nbsp; Demo environment<p>No real payments.<br>No connected accounts.</p><button class="motion-control" id="motion-toggle" aria-pressed="false">Pause motion</button></div></aside>
-<div class="shell"><header><span>Workspace / <b id="crumb">Verification inbox</b></span><label>Simulate role <select id="role"><option value="alex">Alex · Verifier</option><option value="sam">Sam · Approver</option></select></label></header><div class="demo"><button class="motion-control mobile-motion" id="mobile-motion-toggle" aria-pressed="false">Pause motion</button> <b>DEMO</b> Fictional records only. Roles are simulated, not authenticated. Changes reset on refresh.</div><main id="main"></main><footer><strong>VerifyDesk · Supplier verification</strong><span>Independent project demo · Fictional data · v2.1</span></footer></div>
-<dialog id="dialog"><form id="form"><div class="dialogtitle"><h2>New demo request</h2><button type="button" id="close" aria-label="Close">×</button></div><p>Fictional information only. Never enter real bank details.</p><label>Supplier<select id="supplier" name="supplier"></select></label><label>Fictional sender email<input name="email" type="email" placeholder="accounts@atlas.example" required maxlength="100"></label><label>New account ending<input name="ending" placeholder="Four demo digits" pattern="[0-9]{4}" maxlength="4" required inputmode="numeric"></label><label>Request message<textarea name="message" minlength="12" maxlength="400" required></textarea></label><label class="check"><input type="checkbox" name="urgent"> Requests urgent payment</label><p id="form-error" class="error" role="alert"></p><button class="primary">Create request</button></form></dialog><dialog id="guide" aria-label="How VerifyDesk works"></dialog><div id="toast" role="status" aria-live="polite"></div><script type="module">const suppliers=[{id:'cedar',name:'Cedar Office Supplies',domain:'cedar.example',contact:'Maya Thomas',reference:'DEMO-CONTACT-001',ending:'2048'},{id:'atlas',name:'Atlas Fleet Parts',domain:'atlas.example',contact:'Omar Ali',reference:'DEMO-CONTACT-002',ending:'6150'},{id:'harbour',name:'Harbour Facilities',domain:'harbour.example',contact:'Leena Joseph',reference:'DEMO-CONTACT-003',ending:'9302'}];
-const actors={alex:{name:'Alex Morgan',role:'Verifier'},sam:{name:'Sam Patel',role:'Approver'}};
-function create(input,id){
-const s=suppliers.find(x=>x.id===input.supplier);if(!s)throw Error('Choose a demo supplier.');
-const email=String(input.email||'').trim();if(!/^[a-z0-9._+-]+@[a-z0-9-]+\.example$/i.test(email))throw Error('Use a fictional email such as accounts@atlas.example.');
-if(!/^\d{4}$/.test(input.ending)||input.ending===s.ending)throw Error('Enter four new fictional account digits.');
-const message=String(input.message||'').trim();if(message.length<12||message.length>400)throw Error('Use a message of 12–400 characters.');
-return {id,supplier:s.id,email,ending:input.ending,message,urgent:!!input.urgent,status:'Needs verification',verifier:null,approver:null,events:[{time:new Date().toISOString(),actor:'Demo intake',action:'Request received',note:'No bank record or payment changed.'}]};}
-function flags(r){const s=suppliers.find(x=>x.id===r.supplier);return [r.email.split('@')[1].toLowerCase()!==s.domain?'Sender domain differs from saved supplier record':null,r.urgent?'Urgent payment language':'', 'Bank change requires independent verification'].filter(Boolean);}
-function transition(r,action,who,note){
-if(!actors[who])throw Error('Unknown operator.');if(['Approved','Rejected'].includes(r.status))throw Error('This request is closed.');
-note=String(note||'').trim();if(note.length<12||note.length>500)throw Error('Record an evidence note of 12–500 characters.');
-let update,label;if(action==='verify'){if(who!=='alex'||r.status!=='Needs verification')throw Error('Only the verifier can record a callback on an unverified request.');update={status:'Awaiting approval',verifier:who};label='Independent callback recorded';}
-else if(action==='approve'){if(who!=='sam'||r.status!=='Awaiting approval'||!r.verifier||r.verifier===who)throw Error('A different approver must review a verified request.');update={status:'Approved',approver:who};label='Second-person approval recorded';}
-else if(action==='callback-failed'){
- if(who!=='alex'||r.status!=='Needs verification')throw Error('Only the verifier can close an unchecked request as a failed callback.');
- update={status:'Rejected'};label='Callback could not confirm the change';
+.loophole{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;margin-top:34px}
+.attack svg{width:100%;height:auto;display:block}
+.attack .packet{offset-path:path("M60 160 C 200 40, 330 40, 470 160");animation:travel 4.2s var(--ease) infinite}
+@keyframes travel{0%{offset-distance:0%;opacity:0}10%{opacity:1}85%{opacity:1}100%{offset-distance:100%;opacity:0}}
+.facts{display:grid;gap:14px}
+.fact{background:#ffffff0d;border:1px solid #ffffff1a;border-radius:14px;padding:16px 18px}
+.fact strong{color:#fff;display:block;margin-bottom:4px}
+
+/* 3D flow */
+.flow3d{perspective:1300px;margin:40px 0 10px}
+.flow-plane{transform-style:preserve-3d;transform:rotateX(var(--tilt,18deg)) rotateY(var(--yaw,-6deg));transition:transform .6s var(--ease)}
+.flow-svg{width:100%;height:auto;display:block;overflow:visible}
+.flow-node{cursor:pointer}.flow-node rect{transition:fill .3s,stroke .3s,transform .3s}
+.flow-node:hover rect,.flow-node.sel rect{fill:#1f5260;stroke:var(--mint)}
+.flow-node text{pointer-events:none}.flow-node:focus{outline:none}.flow-node:focus-visible rect{stroke:#ffd166;stroke-width:3}
+.flow-detail{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;box-shadow:0 18px 50px #12384510;min-height:132px}
+.flow-detail .num{font-size:42px;font-weight:800;color:var(--mint);line-height:1}
+.flow-detail h3{font-size:20px;margin-bottom:6px}
+.flow-detail p{margin:0;color:var(--muted)}
+.flow-detail .enf{margin-top:10px;font-size:13px;color:#1d6e59;font-weight:600}
+
+.diff{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:0 8px 28px #1435440a}
+.diff .card h3{font-size:18px;margin:10px 0 8px}.diff .card p{margin:0;color:var(--muted);font-size:14px}
+.diff .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--mint3);color:#1d6e59;font-weight:800}
+.before-after{margin-top:26px;width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;font-size:14px}
+.before-after th,.before-after td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.before-after th{background:#f5f9f9;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.before-after td:nth-child(3){color:#1d5f4f;font-weight:600}
+
+.arch svg{width:100%;height:auto;display:block}
+.arch .lane{animation:dash 2.6s linear infinite}@keyframes dash{to{stroke-dashoffset:-40}}
+.steps4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+.steps4 .card small{font-weight:800;color:#1d7a68;letter-spacing:.12em}
+.steps4 .card h3{font-size:16px;margin:6px 0}.steps4 .card p{font-size:13.5px;color:var(--muted);margin:0}
+.erp{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.erp span{background:#ffffff14;border:1px solid #ffffff26;border-radius:30px;padding:6px 12px;font-size:13px}
+
+.pricing{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;margin-top:34px;align-items:start}
+.tier h3{font-size:20px;margin:4px 0 6px}.tier ul{padding-left:18px;margin:12px 0 0;color:var(--muted);font-size:14px}
+.tier .price{font-size:32px;font-weight:780;letter-spacing:-.03em;margin:8px 0}
+.calc label{display:block;font-size:13px;font-weight:650;margin:18px 0 6px}
+.calc input[type=range]{width:100%;accent-color:#2a9a85}
+.calc .out{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.calc .out div{background:#f3f8f7;border:1px solid #e1ecea;border-radius:12px;padding:12px}
+.calc .out small{display:block;color:var(--muted);font-size:12px}.calc .out strong{font-size:19px}
+.fine{font-size:12.5px;color:var(--muted);margin-top:14px}
+
+.incident{display:grid;grid-template-columns:.8fr 1.2fr;gap:22px;margin-top:30px}
+.scen{display:grid;gap:10px}.scen button{text-align:left;background:#ffffff0d;border:1px solid #ffffff1f;border-radius:14px;padding:15px 16px;color:#d9e9ec}
+.scen button.on{background:#65d8bc1f;border-color:var(--mint);color:#fff}
+.scen button strong{display:block;color:#fff}
+.playbook{background:#0b222b;border:1px solid #ffffff1f;border-radius:var(--r);padding:22px}
+.playbook ol{margin:10px 0 0;padding-left:22px;display:grid;gap:10px}.playbook li{color:#cfe1e4}
+.playbook li b{color:#fff}
+.kill{display:flex;align-items:center;gap:14px;margin-top:18px;background:#40201d;border:1px solid #7a3a33;border-radius:14px;padding:14px 16px;color:#f6d9d3;font-size:14px}
+.kill i{font-style:normal;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#c9534a;color:#fff;font-weight:800;flex:none}
+
+.signin{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;margin-top:30px}
+.personas{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.persona{text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;transition:transform .2s var(--ease),border-color .2s}
+.persona:hover{transform:translateY(-3px);border-color:#2a9a85}
+.persona strong{display:block;font-size:15px}.persona span{font-size:12.5px;color:var(--muted)}
+.persona em{display:inline-block;margin-top:8px;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:20px;padding:3px 8px;background:var(--mint3);color:#1d6e59}
+.persona em.checker{background:var(--bluebg);color:var(--blue)}.persona em.admin{background:#f4e6fb;color:#6d3d86}
+form.login label{display:block;font-size:13px;font-weight:650;margin:12px 0 5px}
+input.in,select.in,textarea.in{width:100%;border:1px solid #d3e0e2;border-radius:10px;padding:11px 12px;background:#fff}
+textarea.in{min-height:96px;resize:vertical;line-height:1.6}
+.err{color:var(--bad);font-size:13px;min-height:1.2em;margin:8px 0 0}
+
+/* workspace */
+.ws{padding:26px 0 60px}
+.ws-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.ws-head h1{font-size:clamp(26px,3vw,36px)}
+.metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:0 0 18px}
+.metric{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;text-align:left;transition:transform .2s,border-color .2s}
+.metric:hover{transform:translateY(-2px);border-color:#2a9a85}.metric[aria-pressed=true]{box-shadow:0 0 0 2px #2a9a85}
+.metric span{font-size:12.5px;color:var(--muted)}.metric strong{display:block;font-size:30px;font-weight:700;letter-spacing:-.03em}
+.work{display:grid;grid-template-columns:minmax(280px,.8fr) minmax(0,1.6fr);gap:18px;align-items:start}
+.work>.panel:first-child{position:sticky;top:78px;max-height:calc(100vh - 96px);overflow:auto}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.panel-h{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line)}
+.panel-h h3{font-size:15px}
+.req{display:block;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid var(--line);border-left:3px solid transparent;padding:16px 18px}
+.req:hover{background:#f3f9f7}.req.sel{background:#eaf5f1;border-left-color:#258c78}
+.req .row1{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:6px}
+.req small{color:var(--muted);font-size:12px}.req strong{display:block;font-size:15px}.req p{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
+.detail{padding:22px 24px;animation:arrive .3s var(--ease)}
+@keyframes arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.detail-h{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.detail-h h2{font-size:24px;margin-top:4px}
+.track{display:flex;gap:8px;margin:20px 0;padding:16px 0;border-block:1px solid var(--line)}
+.track span{flex:1;display:flex;align-items:center;gap:8px;font-size:12.5px;color:#6b818b}
+.track i{font-style:normal;display:grid;place-items:center;min-width:28px;height:28px;border-radius:50%;border:1px solid #cbdadf;background:#f0f5f6}
+.track .done{color:#1d6e59}.track .done i{background:#d9f3e7;border-color:#a5dcc7;color:#167257}
+.brief{border-radius:14px;padding:16px 18px;margin:0 0 18px;border:1px solid}
+.brief.Low{background:#f0f9f4;border-color:#cde9da}.brief.Elevated{background:#fff8ec;border-color:#efe0c2}.brief.High{background:#fdf0ed;border-color:#f0cfc7}
+.brief ul{margin:10px 0 6px;padding-left:18px;font-size:13.5px}.brief li span{color:var(--muted)}
+.brief small{color:var(--muted);font-size:12px}
+.ai{margin-top:10px;background:#ffffffa8;border:1px dashed #b7cfd3;border-radius:10px;padding:10px 12px;font-size:13px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.compare>div{background:#f5f8f8;border:1px solid #e6edee;border-radius:14px;padding:16px}
+.lbl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--muted);margin:0 0 10px}
+.fld{margin:0 0 11px}.fld small{display:block;color:var(--muted);font-size:12px}.fld strong{font-weight:600;font-size:14px;word-break:break-word}
+.msg{background:#f2f6f6;border-radius:12px;padding:14px 16px;font-size:14px;white-space:pre-wrap;margin-bottom:18px}
+.act{border-top:1px solid var(--line);padding-top:18px}
+.check{display:flex;gap:10px;align-items:flex-start;background:#f0f7f4;border-radius:10px;padding:11px 12px;font-size:13.5px;margin:10px 0}
+.check input{margin-top:4px;accent-color:#2a9a85}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.wait{background:#eef5ed;border:1px solid #d6e6d8;border-radius:12px;padding:13px 15px;color:#244438;font-size:14px}
+.closed{background:var(--goodbg);border:1px solid #b9e0cb;border-radius:12px;padding:14px 16px;font-size:14px}.closed.rej{background:#fff1ed;border-color:#efcfc7}
+.events{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+.ev{border-left:2px solid #9bcbbf;padding:2px 0 12px 16px;position:relative;font-size:13.5px}
+.ev::before{content:"";position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid #4aa792}
+.ev strong{display:block}.ev small{color:var(--muted);display:block}.ev p{margin:4px 0}
+.ev .hash{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;color:#7a9097}
+.empty{padding:34px;text-align:center;color:var(--muted)}
+.sup-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.sup h3{font-size:17px;margin:4px 0 12px}
+.hold{background:var(--badbg);color:var(--bad);border-radius:20px;padding:3px 9px;font-size:11px;font-weight:700}
+.chain-ok{display:flex;gap:12px;align-items:center;border-radius:14px;padding:16px 18px;margin-bottom:16px;font-size:14px}
+.chain-ok.good{background:var(--goodbg);color:var(--good);border:1px solid #b9e0cb}.chain-ok.bad{background:var(--badbg);color:var(--bad);border:1px solid #efcfc7}
+table.log{width:100%;border-collapse:collapse;font-size:13px}
+table.log th,table.log td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+table.log th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:#f6fafa}
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.switch-big{display:flex;align-items:center;gap:16px;margin:10px 0 14px}
+.switch-big .dot{width:16px;height:16px;border-radius:50%;background:#2a9a85;box-shadow:0 0 0 6px #2a9a8522}
+.switch-big .dot.on{background:#c9534a;box-shadow:0 0 0 6px #c9534a33;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 12px #c9534a11}}
+dialog{border:0;border-radius:20px;padding:0;max-width:720px;width:calc(100% - 28px);box-shadow:0 30px 100px #0d263055}
+dialog::backdrop{background:#0d263080;backdrop-filter:blur(4px)}
+.dlg{padding:24px 26px}.dlg-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.dlg-h button{background:none;border:0;font-size:28px;line-height:1}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dlg label{display:block;font-size:13px;font-weight:650;margin:12px 0 5px}
+.ibanfb{font-size:12.5px;margin-top:6px;min-height:1.2em}.ibanfb.ok{color:var(--good)}.ibanfb.no{color:var(--bad)}
+.preview{margin-top:14px}
+#toast{position:fixed;right:18px;bottom:18px;z-index:99;background:#163e44;color:#fff;border:1px solid #5a9d91;border-radius:13px;padding:14px 20px;font-size:14px;max-width:min(440px,90vw);box-shadow:0 14px 40px #0d263040;display:none;animation:arrive .25s var(--ease)}
+footer{background:var(--navy);color:#9fb8bf;font-size:13px;padding:30px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.offline{max-width:640px;margin:12vh auto;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px}
+
+@media (max-width:980px){
+ .loophole,.pricing,.incident,.signin,.work,.admin-grid{grid-template-columns:1fr}
+ .diff,.steps4{grid-template-columns:1fr 1fr}.metrics{grid-template-columns:repeat(3,1fr)}
+ .hero-chapters{left:clamp(18px,6vw,90px);right:auto;width:min(420px,88vw);bottom:6vh}
+ .hero-copy{top:38%}
 }
-else if(action==='reject'){update={status:'Rejected'};label='Request rejected';}else throw Error('Unknown action.');
-return {...r,...update,events:[...r.events,{time:new Date().toISOString(),actor:actors[who].name,action:label,note}]};}
-function seed(){return [create({supplier:'cedar',email:'billing@cedar-payments.example',ending:'7812',urgent:true,message:'Please use the new bank account today. Our usual account is under review. Avoid calling the old number.'},'VR-1042'),create({supplier:'atlas',email:'accounts@atlas.example',ending:'4429',message:'We are changing our business bank account. Please confirm through your existing supplier contact.'},'VR-1041'),transition(create({supplier:'harbour',email:'finance@harbour.example',ending:'5531',message:'New account for the next billing cycle. No urgent payment is requested.'},'VR-1040'),'verify','alex','Simulated callback using DEMO-CONTACT-003 confirmed the proposed ending 5531.')];}
+@media (max-width:640px){
+ .diff,.steps4,.compare,.grid2,.calc .out{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}
+ .top .wrap{height:auto;flex-wrap:wrap;padding-block:10px;gap:8px}.top nav{order:3;width:100%;margin:0}
+ .hero{height:200vh}.hero-chapters{display:none}.hero-copy{top:50%}
+ .before-after{font-size:12.5px}.before-after th,.before-after td{padding:10px}
+ .detail{padding:18px}.track span{font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.hero{height:auto}.hero-stage{position:relative}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <button class="brand" data-go="overview" aria-label="VerifyDesk home"><b aria-hidden="true">V</b>VerifyDesk<span>.</span></button>
+  <nav id="nav" aria-label="Main"></nav>
+  <div class="who" id="who"></div>
+</div></header>
+<div class="modebar" id="modebar" hidden><div class="wrap" id="modetext"></div></div>
+<main id="main"><div class="offline"><h2>Loading VerifyDesk…</h2><p class="muted">Connecting to the verification service.</p></div></main>
+<footer><div class="wrap"><span><strong style="color:#e5f2f4">VerifyDesk</strong> · An Anjalo Theophine Wilson project · Supplier bank-change control</span><span>v3.0 · Maker-checker · Hash-chained audit · UAE IBAN &amp; TRN rules</span></div></footer>
+<dialog id="dlg"><div class="dlg" id="dlgbody"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+const API = "api/";
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const state = {config: null, user: null, view: "overview", requests: [], selected: null, filter: null, suppliers: [], metrics: null, flowStep: 0, scenario: 0};
 
-let showIntro=true;
-let searchFrame=0;
-let requests=seed(),selected='VR-1042',view='inbox',role='alex',query='',filter='All statuses',next=1043;
-const $=s=>document.querySelector(s),escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const supplier=r=>suppliers.find(s=>s.id===r.supplier),badge=r=>`<span class="badge ${r.status.split(' ')[0].toLowerCase()}">${escape(r.status)}</span>`;
+function csrf() { return (document.cookie.match(/(?:^|;\s*)vd_csrf=([^;]+)/) || [])[1] || state.csrf || ""; }
+async function api(path, opts = {}) {
+  const init = {method: opts.method || "GET", credentials: "same-origin", headers: {"Accept": "application/json"}};
+  if (opts.body !== undefined) { init.headers["Content-Type"] = "application/json"; init.body = JSON.stringify(opts.body); }
+  if (init.method !== "GET") init.headers["X-CSRF-Token"] = csrf();
+  const res = await fetch(API + path, init);
+  if (opts.raw) { if (!res.ok) throw await errorOf(res); return res; }
+  if (res.status === 401 && state.user && !opts.quiet) { state.user = null; toast("Your session ended. Please sign in again."); go("signin"); }
+  if (!res.ok) throw await errorOf(res);
+  return res.status === 204 ? null : res.json();
+}
+async function errorOf(res) {
+  let detail = res.statusText;
+  try { const j = await res.json(); detail = typeof j.detail === "string" ? j.detail : (j.detail?.[0]?.msg || detail); } catch {}
+  const e = new Error(detail); e.status = res.status; return e;
+}
 let toastTimer;
-function toast(s){clearTimeout(toastTimer);$('#toast').textContent=s;$('#toast').style.display='block';toastTimer=setTimeout(()=>$('#toast').style.display='none',3500)}
-function field(label,value){return`<div class="field"><small>${escape(label)}</small><strong>${escape(value)}</strong></div>`}
-function render(){
-cancelAnimationFrame(searchFrame);
-document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===view));$('#crumb').textContent={inbox:'Verification inbox',directory:'Supplier directory',about:'About this project'}[view];
-if(view==='directory'){directory();return}if(view==='about'){about();return}
-$('#main').innerHTML=`<div class="title masthead ${showIntro?'intro':''}">
-<img class="desk-photo" src="review-desk.webp" alt="">
-<div><h1 aria-label="VerifyDesk"><span aria-hidden="true" class="word-v"><svg class="word-mark" viewBox="0 0 64 73"><path d="M1 1 L13 1 L32 57 L51 1 L63 1 L39 72 L25 72 Z"/></svg></span><span aria-hidden="true">erifyDesk</span></h1>
-<p class="project-credit">An Anjalo Theophine Wilson Project</p><p class="subtitle">Check supplier bank-detail changes before anyone pays.</p></div></div>
-<div class="inbox-actions"><strong>Verification inbox</strong><button class="primary" id="new">+ New request</button></div><div class="metrics">${['Needs verification','Awaiting approval','Approved','Rejected'].map(s=>`<button class="metric" data-status="${s}" aria-pressed="${filter===s}" title="Show ${s.toLowerCase()} requests"><span>${s}</span><strong>${String(requests.filter(r=>r.status===s).length).padStart(2,'0')}</strong><em>↗</em></button>`).join('')}</div><div class="insight"><div class="ring" style="--progress:${Math.round(requests.filter(r=>['Approved','Rejected'].includes(r.status)).length/requests.length*100)}%"><b>${requests.filter(r=>['Approved','Rejected'].includes(r.status)).length}/${requests.length}</b></div><div><h3>Review progress</h3><p>Closed demo requests. Every change starts with an independent check.</p></div><button class="secondary" id="learn">How it works ↗</button></div><div class="work"><section class="panel"><div class="paneltitle"><h3>Request inbox</h3><small>${requests.length} demo requests</small></div><div class="filters"><input id="search" aria-label="Search requests" placeholder="Search supplier or request…" value="${escape(query)}"><select id="filter" aria-label="Filter by status">${['All statuses','Needs verification','Awaiting approval','Approved','Rejected'].map(s=>`<option ${s===filter?'selected':''}>${s}</option>`).join('')}</select></div><div id="list"></div><div class="hint">A familiar sender address is not proof.<br>Always use the saved supplier contact.</div></section><section class="panel" id="detail" aria-label="Selected request"></section></div><div class="tools"><button class="secondary" id="export">↓ Export demo evidence</button><button class="secondary" id="reset">Reset scenarios</button></div>`;
-if(showIntro)observeWordmark();
-showIntro=false;
-$('#learn').onclick=()=>openGuide(0);document.querySelectorAll('[data-status]').forEach(b=>b.onclick=()=>{filter=filter===b.dataset.status?'All statuses':b.dataset.status;render()});$('#new').onclick=()=>{$('#form').reset();$('#form-error').textContent='';$('#dialog').showModal()};$('#search').oninput=e=>{
- query=e.target.value;
- cancelAnimationFrame(searchFrame);
- searchFrame=requestAnimationFrame(()=>{
-  const previous=selected;
-  list();
-  if(selected!==previous)detail();
- });
-};$('#filter').onchange=e=>{filter=e.target.value;list();detail()};
-$('#reset').onclick=()=>{if(confirm('Reset all demo decisions and activity?')){requests=seed();selected='VR-1042';query='';filter='All statuses';next=1043;render();toast('Demo scenarios restored.')}};
-$('#export').onclick=()=>{const data={project:'VerifyDesk',disclaimer:'Fictional demo. Browser-editable activity log, not audit-grade evidence.',exportedAt:new Date().toISOString(),requests};const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='verifydesk-demo-evidence.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Demo evidence exported.')};list();detail();animateProgress();}
-function list(){const rows=requests.filter(r=>(filter==='All statuses'||filter===r.status)&&(supplier(r).name+' '+r.id).toLowerCase().includes(query.trim().toLowerCase()));if(!rows.some(r=>r.id===selected))selected=rows[0]?.id??null;$('#list').innerHTML=rows.length?rows.map(r=>`<button class="request ${r.id===selected?'selected':''}" data-id="${r.id}" aria-pressed="${r.id===selected}"><div class="request-top"><small>${r.id}</small>${badge(r)}</div><strong>${escape(supplier(r).name)}</strong><p>Account ending ${supplier(r).ending} → ${r.ending}${r.urgent?' · Urgent':''}</p></button>`).join(''):'<div class="empty">No matching requests.<br>Try another search or status.</div>';$('#list').querySelectorAll('button').forEach(b=>b.onclick=()=>{selected=b.dataset.id;list();detail()})}
-function detail(){
-const r=requests.find(r=>r.id===selected);
-if(!r){$('#detail').innerHTML='<div class="empty">No request selected. Clear the search or choose a different status.</div>';return}
-const s=supplier(r),closed=['Approved','Rejected'].includes(r.status),verify=role==='alex'&&r.status==='Needs verification',approve=role==='sam'&&r.status==='Awaiting approval';
-$('#detail').innerHTML=`<div class="detailtop"><div><small>${r.id} / BANK-DETAIL CHANGE</small><h2>${escape(s.name)}</h2></div>${badge(r)}</div><div class="detailbody"><div class="steps"><span class="done"><i>✓</i>Request received</span><span class="${r.verifier?'done':''}"><i>${r.verifier?'✓':'2'}</i>Independent check</span><span class="${r.approver?'done':''}"><i>${r.approver?'✓':'3'}</i>Second approval</span></div><div class="signal"><strong>${closed?'Original review signals':flags(r).length>1?'Review with caution':'Verification required'}</strong><ul>${flags(r).map(x=>`<li>${escape(x)}</li>`).join('')}</ul><small>Review prompts, not a fraud verdict.</small></div><div class="compare"><div><div class="label">Saved supplier record</div>${field('Known domain',s.domain)}${field('Current account ending','•••• '+s.ending)}${field('Trusted contact',s.contact)}${field('Saved callback reference',s.reference)}</div><div><div class="label">Requested change</div>${field('Sender',r.email)}${field('Proposed account ending','•••• '+r.ending)}${field('Timing',r.urgent?'Urgent payment requested':'Next billing cycle')}${field('Source','Unverified incoming request')}</div></div><div class="label">Request message</div><div class="message">${escape(r.message)}</div><section class="action">${!closed&&!verify&&!approve?`<div class="handoff"><strong>Next up · ${role==='alex'?'Sam · Approver':'Alex · Verifier'}</strong><p>${role==='alex'?'A second person needs to review the callback note and the new account ending.':'The saved supplier contact needs to confirm the change first.'}</p><button class="secondary" id="switch-role">Switch demo role</button></div>`:''}${closed?`<div class="closed ${r.status==='Rejected'?'rejected':''}"><span class="decision-icon" aria-hidden="true">${r.status==='Rejected'?'×':'✓'}</span><strong>${r.status==='Approved'?'Demo approval complete':'Request rejected'}</strong><br>No bank record changed. No payment was made.</div>`:`<h3>${verify?'Record independent verification':approve?'Review as second approver':'Another role is needed'}</h3>${verify||approve?`<p>${verify?'Call the saved contact to check the new account ending. In this demo, you simulate the call.':'Read the callback note below and compare it with the proposed account ending.'}</p>`:''}${verify||approve?`<label class="check"><input type="checkbox" id="attest">${verify?'I simulated confirmation of the proposed account ending through the saved contact.':'I reviewed the callback evidence and proposed account ending.'}</label>`:''}<label class="label" for="note">Evidence or rejection note</label><textarea id="note" maxlength="500" placeholder="Record what was checked and the outcome (12 characters minimum)."></textarea><p class="error" id="action-error" role="alert"></p><div class="buttons">${verify?'<button class="primary" id="verify">Record callback</button>':''}${approve?'<button class="primary" id="approve">Approve demo change</button>':''}${verify?'<button class="danger" id="callback-failed">Close as failed callback</button>':'<button class="danger" id="reject">Reject request</button>'}</div>`}</section><details class="audit" ${r.status==='Awaiting approval'?'open':''}><summary>Activity log · ${r.events.length} events</summary>${r.events.map(e=>`<div class="event"><strong>${escape(e.action)}</strong><small>${escape(e.actor)} · ${escape(new Date(e.time).toLocaleString())}</small><p>${escape(e.note)}</p></div>`).join('')}</details></div>`;
-if($('#switch-role'))$('#switch-role').onclick=()=>{$('#role').value=role==='alex'?'sam':'alex';$('#role').dispatchEvent(new Event('change'));$('#role').focus()};
-if($('#note'))$('#note').oninput=()=>{$('#action-error').textContent=''};for(const action of ['verify','approve','reject','callback-failed']){const b=$('#'+action);if(b)b.onclick=()=>{try{if(['verify','approve'].includes(action)&&!$('#attest')?.checked)throw Error('Confirm the verification checkbox first.');const updated=transition(r,action,role,$('#note').value);requests=requests.map(x=>x.id===r.id?updated:x);if(filter!=='All statuses'&&filter!==updated.status)filter='All statuses';render();toast(action==='verify'?'Callback recorded. Switch to Sam for approval.':action==='approve'?'Demo approval recorded. No payment was made.':action==='callback-failed'?'Callback marked unsuccessful. Request closed.':'Request rejected.')}catch(e){$('#action-error').textContent=e.message}}}}
-function directory(){$('#main').innerHTML=`<div class="eyebrow">Independent verification starts here</div><h1>Supplier directory</h1><p class="subtitle">Saved fictional contacts stay separate from incoming requests.</p><div class="directory">${suppliers.map(s=>`<section class="panel supplier"><div class="label">Fictional supplier</div><h2>${s.name}</h2>${field('Known domain',s.domain)}${field('Saved contact',s.contact)}${field('Callback reference',s.reference)}${field('Current account ending','•••• '+s.ending)}</section>`).join('')}</div><div class="callout">This directory is fixed in the demo source. A production supplier directory needs protected onboarding and independent verification of contact changes.</div>`}
-function about(){$('#main').innerHTML=`<div class="about"><div class="eyebrow">About this independent project</div><h1>A small control for a costly mistake.</h1><p class="subtitle">VerifyDesk explores how finance teams could handle supplier bank-detail changes.</p><section><h2>The problem</h2><p>An attacker may impersonate a supplier or compromise a legitimate email account. A request to change bank details can then divert a payment. A matching sender domain alone cannot establish authenticity.</p><h2>The approach</h2><p>Compare against a separate supplier record, confirm through a known contact, document the evidence and require a different reviewer.</p></section><section><h2>Try the demonstration</h2><ol><li>Review Cedar's sender mismatch and urgent message. Reject the request if the simulated callback fails.</li><li>Open Atlas as Alex. Confirm a simulated callback and record a note identifying the saved contact and new account ending.</li><li>Switch to Sam. Review the evidence and approve the demo change.</li><li>Export the activity log to inspect the recorded decisions.</li></ol></section><section><h2>What this demonstrates</h2><p>Process modelling, explainable review flags, input validation, separation of responsibilities and an activity trail. The demo includes a separate verifier and approver.</p><h2>What it does not provide</h2><p>No authenticated identities, real calls, bank validation, payment execution or tamper-proof records. Roles are simulated. Browser code and exported logs can be altered. Changes reset on refresh. Never enter real data.</p></section><section><h2>Before production</h2><p>Server-side authorisation, MFA, protected supplier records, durable audit storage, concurrency controls, privacy policies and independent security testing are essential. An approval must not automatically release a payment.</p></section><div class="callout">Independent, AI-assisted portfolio prototype using invented suppliers. No customer deployment or prevented losses are claimed.</div></div>`}
+function toast(text) { const t = $("#toast"); t.textContent = text; t.style.display = "block"; clearTimeout(toastTimer); toastTimer = setTimeout(() => t.style.display = "none", 4200); }
+const statusClass = s => ({"Awaiting approval":"awaiting", Approved:"approved", Rejected:"rejected", Frozen:"frozen"}[s] || "");
+const badge = s => `<span class="badge ${statusClass(s)}">${esc(s)}</span>`;
+const fld = (k, v, mono) => `<div class="fld"><small>${esc(k)}</small><strong class="${mono ? "mono" : ""}">${v}</strong></div>`;
+const when = iso => iso ? new Date(iso).toLocaleString("en-GB", {day:"2-digit", month:"short", year:"numeric", hour:"2-digit", minute:"2-digit"}) : "—";
+const maskIban = i => i ? `${i.slice(0,4)} ${i.slice(4,7)}* **** **** **${i.slice(-4,-2)} ${i.slice(-2)}` : "";
+const aed = n => "AED " + Math.round(n).toLocaleString("en-GB");
 
-const guideSteps=[
-['A supplier asks for a change','Imagine you work in a garage finance team. An email asks you to pay your parts supplier into a new account. VerifyDesk helps you practise checking that request before anyone changes payment details.'],
-['Compare the request','Open a supplier from the inbox. Compare the incoming sender with the saved supplier record. Different account digits are expected in a change request; they are not proof of fraud. A sender mismatch or urgency is a reason to investigate.'],
-['Verify through a known contact','As Alex, use the saved supplier contact to simulate a callback. Tick the confirmation only if that simulated check succeeds. Write what you checked, then record the callback. If the check fails, write your reason and reject instead.'],
-['Ask a second person to review','Switch the role to Sam at the top. Review the activity log and proposed account ending, tick the review checkbox, add a note and approve. The progress indicator updates. This demo never changes a bank account or sends money.']];
-function openGuide(step){const d=$('#guide');d.innerHTML=`<div class="dialogtitle"><div><div class="eyebrow">A four-step walkthrough</div><h2>Understand the workflow</h2></div><button id="guide-close" aria-label="Close walkthrough">×</button></div><div class="learn-steps"><div class="learn-step current"><strong>${step+1}. ${guideSteps[step][0]}</strong><p>${guideSteps[step][1]}</p></div></div><div class="learn-nav"><button class="secondary" id="guide-back" ${step===0?'disabled':''}>Back</button><span>${step+1} of 4</span><button class="primary" id="guide-next">${step===3?'Start exploring':'Next →'}</button></div>`;$('#guide-close').onclick=()=>d.close();$('#guide-back').onclick=()=>openGuide(step-1);$('#guide-next').onclick=()=>step===3?d.close():openGuide(step+1);if(!d.open)d.showModal();}
-
-
-const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
-let motionPaused=false,progressValue=0,progressFrame=0;
-function syncMotion(){document.body.classList.toggle('motion-off',motionPaused||reducedMotion.matches);for(const id of ['motion-toggle','mobile-motion-toggle']){const b=document.getElementById(id);b.textContent=reducedMotion.matches?'Reduced motion enabled':motionPaused?'Resume motion':'Pause motion';b.setAttribute('aria-pressed',String(motionPaused||reducedMotion.matches));b.disabled=reducedMotion.matches;}if(view==='inbox')animateProgress();}
-function observeWordmark(){
- const mark=document.querySelector('.word-mark');
- const path=mark.querySelector('path');
- const letter=path.getAttribute('d');
- const original=[1,1,13,1,32,57,51,1,63,1,39,72,25,72];
- const check=[1,36,9,28,25,44,55,9,63,16,26,61,19,54];
- const observer=new IntersectionObserver(([entry])=>{
-  if(!entry.isIntersecting||reducedMotion.matches||motionPaused)return;
-  observer.unobserve(mark);
-  const start=performance.now()+200;
-  function draw(now){
-   const progress=Math.min(1,Math.max(0,(now-start)/1650));
-   if(!mark.isConnected||motionPaused||reducedMotion.matches||progress===1){
-    path.setAttribute('d',letter);
-    path.style.removeProperty('fill');
-    return;
-   }
-   const phase=Math.min(1,progress/.37,(1-progress)/.38);
-   const mix=phase*phase*(3-2*phase);
-   const points=original.map((coordinate,i)=>coordinate+(check[i]-coordinate)*mix);
-   const shape=[];
-   for(let i=0;i<points.length;i+=2)shape.push(points[i].toFixed(2)+' '+points[i+1].toFixed(2));
-   path.setAttribute('d','M'+shape.join(' L')+' Z');
-   path.style.fill='rgb('+[246-82*mix,243-15*mix,232-44*mix].map(Math.round).join(',')+')';
-   requestAnimationFrame(draw);
-  }
-  requestAnimationFrame(draw);
- },{threshold:.25});
- observer.observe(mark);
+/* ---------- navigation ---------- */
+const PUBLIC_NAV = [["overview","Overview"],["flow","How it works"],["implement","Implementation"],["pricing","Pricing"],["failsafe","Fail-safe"]];
+const APP_NAV = [["inbox","Inbox"],["suppliers","Supplier master"],["audit","Audit chain"],["admin","Admin"]];
+function renderChrome() {
+  const items = state.user ? [...APP_NAV.filter(([v]) => v !== "admin" || state.user.role === "admin"), ["overview","Guide"]] : PUBLIC_NAV;
+  $("#nav").innerHTML = items.map(([v, l]) => `<button data-go="${v}" class="${state.view === v ? "active" : ""}">${l}</button>`).join("");
+  $("#who").innerHTML = state.user
+    ? `<span class="chip">${esc(state.user.name)} · ${esc(roleName(state.user.role))}</span><button class="btn ghost" style="padding:7px 12px" id="signout">${state.config?.sandbox ? "Switch persona" : "Sign out"}</button>`
+    : `<button class="btn primary" style="padding:9px 14px" data-go="signin">${state.config?.sandbox ? "Enter sandbox" : "Sign in"}</button>`;
+  const bar = $("#modebar"), frozen = state.metrics?.frozen;
+  bar.hidden = false;
+  bar.className = "modebar" + (frozen ? " frozen" : state.config?.sandbox ? "" : " prod");
+  $("#modetext").innerHTML = frozen
+    ? `<b>KILL-SWITCH ACTIVE</b> All pending IBAN changes are frozen. Approvals and callbacks are blocked until an admin lifts the freeze.`
+    : state.config?.sandbox
+    ? `<b>LIVE SANDBOX MODE</b> Real server-side rules and audit chain; fictional suppliers and synthetic IBANs. Never enter real bank details. <a href="#" data-go="signin">Try a persona →</a>`
+    : `<b>PRODUCTION</b> Signed-in, role-controlled workspace. Every action is recorded in the audit chain.`;
+  $("#signout")?.addEventListener("click", signOut);
 }
-function animateProgress(){cancelAnimationFrame(progressFrame);const ring=document.querySelector('.ring');if(!ring)return;const target=requests.filter(r=>['Approved','Rejected'].includes(r.status)).length/requests.length*100;const from=progressValue;if(motionPaused||reducedMotion.matches){progressValue=target;ring.style.setProperty('--progress',target+'%');return;}const started=performance.now();function tick(now){const t=Math.min((now-started)/650,1);progressValue=from+(target-from)*(1-Math.pow(1-t,3));ring.style.setProperty('--progress',progressValue+'%');if(t<1)progressFrame=requestAnimationFrame(tick);}ring.style.setProperty('--progress',from+'%');progressFrame=requestAnimationFrame(tick);}
-for(const id of ['motion-toggle','mobile-motion-toggle'])document.getElementById(id).onclick=()=>{motionPaused=!motionPaused;syncMotion();};reducedMotion.addEventListener('change',syncMotion);
+function roleName(r) { return {admin:"Admin", maker:"Maker / Verifier", checker:"Checker / Approver"}[r] || r; }
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-go]"); if (!t) return;
+  e.preventDefault(); go(t.dataset.go);
+});
+const SECTION_VIEWS = {flow: "sec-flow", implement: "sec-implement", pricing: "sec-pricing", failsafe: "sec-failsafe", signin: "sec-signin"};
+async function go(view) {
+  if (SECTION_VIEWS[view] && state.view === "overview" && !state.user) { document.getElementById(SECTION_VIEWS[view])?.scrollIntoView({behavior: reduced.matches ? "auto" : "smooth"}); return; }
+  if (SECTION_VIEWS[view]) { state.view = "overview"; render(); requestAnimationFrame(() => document.getElementById(SECTION_VIEWS[view])?.scrollIntoView()); return; }
+  if (!state.user && !["overview"].includes(view)) view = "overview";
+  state.view = view; scrollTo({top: 0, behavior: "instant"}); await render(); scrollTo({top: 0, behavior: "instant"});
+}
+async function render() {
+  stopParallax();
+  if (state.user) { try { state.metrics = await api("metrics"); } catch {} }
+  renderChrome();
+  const v = state.view;
+  if (v === "overview") return renderOverview();
+  if (v === "inbox") return renderInbox();
+  if (v === "suppliers") return renderSuppliers();
+  if (v === "audit") return renderAudit();
+  if (v === "admin") return renderAdmin();
+}
 
-document.querySelectorAll('[data-guide-step]').forEach(b=>b.onclick=()=>openGuide(Number(b.dataset.guideStep)));
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{view=b.dataset.view;render()});$('#role').onchange=e=>{role=e.target.value;if(view==='inbox')detail();toast('Simulated role: '+actors[role].name)};$('#supplier').innerHTML=suppliers.map(s=>`<option value="${s.id}">${s.name}</option>`).join('');$('#close').onclick=()=>$('#dialog').close();$('#form').onsubmit=e=>{e.preventDefault();const data=new FormData(e.target);try{const r=create({supplier:data.get('supplier'),email:data.get('email'),ending:data.get('ending'),message:data.get('message'),urgent:data.has('urgent')},'VR-'+next);next++;requests.unshift(r);selected=r.id;query='';filter='All statuses';view='inbox';$('#dialog').close();render();toast('Fictional request created.')}catch(err){$('#form-error').textContent=err.message}};syncMotion();render();
-</script></body></html>
+/* ---------- overview: executive guide ---------- */
+const FLOW = [
+  ["Request arrives", "An e-mail, PDF letter or portal message asks to change a supplier's IBAN. A maker logs it exactly as received: sender, proposed IBAN and the full message.", "The request is stored, but nothing in the supplier master changes."],
+  ["Automatic triage", "VerifyDesk validates the 23-character UAE IBAN (ISO 13616 MOD-97 and CBUAE bank code), checks whether the IBAN already belongs to another supplier, compares the sender's domain with the saved one for look-alikes, and reads the message for pressure, secrecy and new-number tactics.", "The risk briefing is advisory. It can never approve or skip a step."],
+  ["Out-of-band callback", "A second maker calls the supplier on the contact number already locked in the supplier master — never a number from the request — and has the supplier read back the last four digits of the new IBAN.", "Server-enforced: the digits must match, the verifier cannot be the person who logged it, and the evidence note is mandatory."],
+  ["Independent approval", "A checker reviews the callback evidence and the proposed IBAN, then approves or rejects.", "Server-enforced with HTTP 403: an approver who initiated or verified the request is refused, whatever the browser sends."],
+  ["Master updated & sealed", "Only then does the supplier master change. Every step is appended to a SHA-256 hash-chained audit log that exports as an executive PDF and a verifiable JSON bundle.", "Changing or deleting any past event breaks the chain, and the verifier shows exactly where."],
+];
+const SCENARIOS = [
+  ["Supplier mailbox compromised", "Genuine domain, fraudulent request", [
+    ["Freeze", "Admin activates the kill-switch: every pending IBAN change is frozen and further callbacks or approvals return HTTP 423."],
+    ["Hold payments", "Place a payment hold on the affected supplier so no change can be approved for them, even after the freeze lifts."],
+    ["Roll back", "If a change was already approved, roll the supplier back to the last verified IBAN in one action; the rollback is itself hash-chained."],
+    ["Recall", "Call your bank's fraud desk immediately to request a recall of any transfer already sent, and alert the supplier on their saved number."],
+    ["Report", "Export the audit chain (PDF for management, JSON for investigators) and report to the UAE Police e-crime channel and your bank."],
+  ]],
+  ["Callback fails or does not match", "Contact unreachable, or digits differ", [
+    ["Stop", "The verifier closes the request as a failed callback with a note. The digits check makes a mismatch impossible to record as verified."],
+    ["Retain", "The original message, sender and IBAN stay in the record for evidence; nothing in the supplier master changed."],
+    ["Escalate", "If the supplier says they never sent it, treat it as attempted fraud: hold payments and follow the mailbox-compromise steps."],
+  ]],
+  ["Unauthorised edit suspected", "Insider risk or stolen credentials", [
+    ["Verify the chain", "Run the audit-chain check. Any altered or deleted event is reported with the exact sequence number where it breaks."],
+    ["Contain", "Deactivate the account concerned; its sessions stop working immediately. Freeze pending changes."],
+    ["Restore", "Roll the supplier back to the last verified IBAN and keep the hold until a fresh callback is approved by two other people."],
+    ["Recover", "Restore from the encrypted daily snapshot if the database itself is in doubt, and compare its chain head with the latest export."],
+  ]],
+];
+function renderOverview() {
+  const sandbox = state.config?.sandbox;
+  $("#main").innerHTML = `
+  <section class="hero" id="hero"><div class="hero-stage">
+    <div class="hero-photo" id="hero-photo" style="background-image:url('review-desk.webp')"></div>
+    <div class="hero-grid" id="hero-grid"></div><div class="hero-shade" id="hero-shade"></div>
+    <div class="hero-copy" id="hero-copy">
+      <div class="eyebrow" style="color:var(--mint)">Supplier bank-change control · UAE</div>
+      <h1 aria-label="VerifyDesk"><span class="word-v" aria-hidden="true"><svg viewBox="0 0 64 73"><path id="vpath" d="M1 1 L13 1 L32 57 L51 1 L63 1 L39 72 L25 72 Z"/></svg></span><span aria-hidden="true">erifyDesk</span></h1>
+      <p class="credit">An Anjalo Theophine Wilson project</p>
+      <p class="lede">No supplier IBAN changes until an independent callback and a second person say so.</p>
+      <div class="ctas"><button class="btn primary" data-go="${state.user ? "inbox" : "signin"}">${state.user ? "Open the inbox" : sandbox ? "Try the live sandbox" : "Sign in"}</button><button class="btn dark" data-go="flow">See how it works</button></div>
+    </div>
+    <div class="hero-chapters" aria-hidden="true">
+      <div class="chapter"><strong>The loophole</strong><span>One convincing e-mail can redirect a whole invoice run.</span></div>
+      <div class="chapter"><strong>The control</strong><span>Callback to a locked contact + a different approver.</span></div>
+      <div class="chapter"><strong>The evidence</strong><span>A hash-chained trail auditors can verify themselves.</span></div>
+    </div>
+    <div class="scroll-cue">Scroll</div>
+  </div></section>
 
+  <section class="sec dark" id="sec-why"><div class="wrap">
+    <div class="eyebrow reveal">What VerifyDesk is · why it exists</div>
+    <h2 class="reveal">The last-mile payment-redirection loophole.</h2>
+    <p class="intro reveal">Business Email Compromise rarely breaks a bank's systems. It persuades one person in accounts payable to type a new IBAN into the ERP. VerifyDesk is a standalone control that sits in front of that edit.</p>
+    <div class="loophole">
+      <div class="attack reveal zoomcard"><svg viewBox="0 0 540 250" role="img" aria-label="A spoofed e-mail redirects a payment">
+        <defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#65d8bc"/><stop offset="1" stop-color="#e2876f"/></linearGradient></defs>
+        <path d="M60 160 C 200 40, 330 40, 470 160" fill="none" stroke="url(#g1)" stroke-width="2.5" stroke-dasharray="6 8"/>
+        <g transform="translate(20 150)"><rect width="84" height="60" rx="12" fill="#1d4a57" stroke="#65d8bc"/><path d="M14 18 l28 18 28-18" stroke="#9eebd5" stroke-width="2.5" fill="none"/><text x="42" y="80" fill="#cfe3e6" font-size="13" text-anchor="middle">"New IBAN, urgent"</text></g>
+        <g transform="translate(226 18)"><rect width="88" height="54" rx="12" fill="#2b2f3a" stroke="#e2876f"/><text x="44" y="24" fill="#f3c7bb" font-size="12" text-anchor="middle">atIas-parts.ae</text><text x="44" y="42" fill="#c99b90" font-size="11" text-anchor="middle">look-alike</text></g>
+        <g transform="translate(436 150)"><rect width="84" height="60" rx="12" fill="#40201d" stroke="#e2876f"/><text x="42" y="27" fill="#ffd9cf" font-size="13" text-anchor="middle">AE•• •••</text><text x="42" y="45" fill="#f0b4a6" font-size="11" text-anchor="middle">fraudster</text><text x="42" y="80" fill="#e8b3a6" font-size="13" text-anchor="middle">payment lost</text></g>
+        <circle class="packet" r="7" fill="#ffd166"/>
+      </svg></div>
+      <div class="facts">
+        <div class="fact reveal"><strong>Matching domains are not proof</strong>A real supplier mailbox can be compromised; the request then comes from the right address.</div>
+        <div class="fact reveal"><strong>Phone numbers in the request are not proof</strong>Fraudsters include "call me on…" numbers they control. VerifyDesk only offers the number locked in the supplier master.</div>
+        <div class="fact reveal"><strong>One person must never be enough</strong>The edit, the callback and the approval are split across different people, and the server refuses any shortcut.</div>
+      </div>
+    </div>
+  </div></section>
 
+  <section class="sec" id="sec-flow"><div class="wrap">
+    <div class="eyebrow reveal">The verification flow</div>
+    <h2 class="reveal">Five steps. Three people. One sealed trail.</h2>
+    <p class="intro reveal">Select a step, or keep scrolling and the flow tilts into view. Each step lists what the server actually enforces.</p>
+    <div class="flow3d reveal"><div class="flow-plane" id="flow-plane">${flowSvg()}</div></div>
+    <div class="flow-detail" id="flow-detail"></div>
+  </div></section>
 
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="eyebrow reveal">The measurable difference</div>
+    <h2 class="reveal">What changes on day one.</h2>
+    <div class="diff">
+      <div class="card reveal zoomcard"><div class="ico">1</div><h3>No single-person IBAN edits</h3><p>Every change needs a maker, a different verifier and a different approver. The rule lives on the server, so it cannot be clicked around.</p></div>
+      <div class="card reveal zoomcard"><div class="ico">2</div><h3>Callback evidence, every time</h3><p>A change cannot reach approval without a recorded callback to the pre-verified master contact and the supplier's confirmation of the IBAN digits.</p></div>
+      <div class="card reveal zoomcard"><div class="ico">3</div><h3>Audit-ready in one click</h3><p>Executive PDF for management and a JSON bundle anyone can re-verify, both stamped with the hash-chain head. No spreadsheet reconstruction.</p></div>
+    </div>
+    <table class="before-after reveal"><thead><tr><th>Control point</th><th>Typical e-mail + spreadsheet process</th><th>With VerifyDesk</th></tr></thead><tbody>
+      <tr><td>Who can change a supplier IBAN</td><td>Anyone with ERP vendor-master access</td><td>Nobody alone: maker → independent verifier → separate approver</td></tr>
+      <tr><td>Which number is called</td><td>Often the one in the e-mail signature</td><td>Only the saved master contact; request numbers are flagged</td></tr>
+      <tr><td>IBAN quality</td><td>Typed and trusted</td><td>MOD-97 checksum, CBUAE bank code, duplicate detection across suppliers</td></tr>
+      <tr><td>Spoofed sender</td><td>Spotted if someone looks closely</td><td>Look-alike and free-mail domains scored automatically</td></tr>
+      <tr><td>Evidence for auditors</td><td>Inbox searches and screenshots</td><td>Hash-chained log, PDF + JSON export, chain verifier</td></tr>
+      <tr><td>When something goes wrong</td><td>Phone calls and hope</td><td>Kill-switch, payment hold and one-step rollback</td></tr>
+    </tbody></table>
+    <p class="fine reveal">VerifyDesk reduces the chance that a fraudulent change is approved. It does not move money, connect to banks or guarantee that fraud cannot happen; no loss-prevention figures are claimed.</p>
+  </div></section>
+
+  <section class="sec dark" id="sec-implement"><div class="wrap">
+    <div class="eyebrow reveal">How a client implements and accesses it</div>
+    <h2 class="reveal">A standalone portal on your own domain.</h2>
+    <p class="intro reveal">VerifyDesk runs as a secure cloud web portal such as <strong style="color:#fff">portal.yourcompany.ae</strong> — not a browser extension that breaks with every update. Finance staff sign in with their own accounts; the supplier master is loaded once from your ERP and locked.</p>
+    <div class="arch reveal zoomcard" style="margin-top:30px">${archSvg()}</div>
+    <div class="erp reveal"><span>SAP</span><span>Oracle</span><span>Zoho Books</span><span>Tally</span><span>QuickBooks</span><span>Any ERP via CSV</span></div>
+    <div class="steps4">
+      <div class="card reveal" style="color:var(--ink)"><small>WEEK 1</small><h3>Scope &amp; domain</h3><p>Roles, approval limits and your <span class="mono">.ae</span> portal domain with TLS.</p></div>
+      <div class="card reveal" style="color:var(--ink)"><small>WEEK 2</small><h3>Supplier master import</h3><p>CSV/ERP export validated row by row: IBAN checksum, TRN format, duplicate IBANs, contact numbers.</p></div>
+      <div class="card reveal" style="color:var(--ink)"><small>WEEK 3</small><h3>Users &amp; dry run</h3><p>Makers, checkers and admins invited; a rehearsal of a real change and of the incident playbook.</p></div>
+      <div class="card reveal" style="color:var(--ink)"><small>WEEK 4</small><h3>Go-live</h3><p>The ERP vendor-bank field is restricted so changes flow only through VerifyDesk approvals.</p></div>
+    </div>
+  </div></section>
+
+  <section class="sec" id="sec-pricing"><div class="wrap">
+    <div class="eyebrow reveal">Transparent commercial engagement</div>
+    <h2 class="reveal">Priced for UAE SMEs and enterprises.</h2>
+    <div class="pricing">
+      <div class="card tier reveal zoomcard">
+        <div class="eyebrow">Core deployment · one-time</div>
+        <div class="price">AED 18,000 – 25,000</div>
+        <p class="muted" style="margin:0">50% advance on signature, balance on go-live.</p>
+        <ul><li>Dedicated portal on your custom <span class="mono">.ae</span> domain</li><li>Supplier master import from your ERP or CSV</li><li>Maker-checker roles, users and approval rules</li><li>Kill-switch, payment hold and rollback configured</li><li>Staff walkthrough and incident-playbook rehearsal</li></ul>
+        <div class="eyebrow" style="margin-top:22px">Annual maintenance contract</div>
+        <div class="price" style="font-size:26px">18% – 22% of setup / year</div>
+        <ul><li>Cloud hosting, monitoring and TLS</li><li>CBUAE bank-code reference updates</li><li>Encrypted daily backups and restore tests</li><li>SLA support and security patches</li></ul>
+      </div>
+      <div class="card calc reveal zoomcard">
+        <div class="eyebrow">Estimate your engagement</div>
+        <label for="setup">Core deployment fee: <span id="setup-v"></span></label>
+        <input type="range" id="setup" min="18000" max="25000" step="500" value="21000">
+        <label for="amc">Annual maintenance rate: <span id="amc-v"></span></label>
+        <input type="range" id="amc" min="18" max="22" step="1" value="20">
+        <label for="years">Contract horizon: <span id="years-v"></span></label>
+        <input type="range" id="years" min="1" max="5" step="1" value="3">
+        <div class="out" id="calc-out"></div>
+        <p class="fine">Indicative only; the final quote follows a scoping call. Figures exclude 5% UAE VAT. Integrations beyond CSV/ERP export, SSO or multi-entity set-ups are quoted separately.</p>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="sec dark" id="sec-failsafe"><div class="wrap">
+    <div class="eyebrow reveal">Contingency</div>
+    <h2 class="reveal">Incident &amp; fail-safe protocol.</h2>
+    <p class="intro reveal">If things go south, the controls are already in the product — not in a binder.</p>
+    <div class="incident">
+      <div class="scen" id="scen"></div>
+      <div class="playbook reveal" id="playbook"></div>
+    </div>
+    <div class="kill reveal"><i>!</i><div><strong>Kill-switch: "Freeze all pending IBAN changes."</strong> Admins can stop every in-flight change in one action. Callbacks and approvals return HTTP 423 until the freeze is lifted with a recorded reason. Encrypted daily database snapshots run from the server scheduler (<span class="mono">python -m verifydesk.backup</span>).</div></div>
+  </div></section>
+
+  <section class="sec" id="sec-signin"><div class="wrap">
+    <div class="eyebrow reveal">${sandbox ? "Live Sandbox Mode" : "Sign in"}</div>
+    <h2 class="reveal">${state.user ? `You are signed in as ${esc(state.user.name)}.` : sandbox ? "Try it as any role." : "Sign in to your workspace."}</h2>
+    ${state.user ? `<button class="btn primary" data-go="inbox">Open the inbox</button>` : `
+    <div class="signin">
+      ${sandbox ? `<div><p class="muted" style="margin-top:0">Each persona gets a real server session. Try to approve a request you verified yourself — the server answers <strong>403</strong>.</p><div class="personas" id="personas"></div></div>` : `<div><p class="muted">Accounts are issued by your administrator. Contact them if you need access.</p></div>`}
+      <form class="card login" id="login-form"><h3>${sandbox ? "Or sign in with a password" : "Sign in"}</h3>
+        <label for="email">Work e-mail</label><input class="in" id="email" type="email" autocomplete="username" required maxlength="254">
+        <label for="password">Password</label><input class="in" id="password" type="password" autocomplete="current-password" required maxlength="200">
+        <p class="err" id="login-err" role="alert"></p><button class="btn dark" style="width:100%">Sign in</button>
+        ${sandbox ? `<p class="fine">Sandbox personas have random passwords; use the cards.</p>` : ""}
+      </form>
+    </div>`}
+  </div></section>`;
+  // flow, scenarios, pricing, personas
+  selectFlow(state.flowStep);
+  $$(".flow-node").forEach(n => { n.addEventListener("click", () => selectFlow(+n.dataset.i)); n.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectFlow(+n.dataset.i); } }); });
+  $("#scen").innerHTML = SCENARIOS.map((s, i) => `<button data-s="${i}" class="reveal ${i === state.scenario ? "on" : ""}"><strong>${s[0]}</strong>${s[1]}</button>`).join("");
+  $$("#scen button").forEach(b => b.onclick = () => { state.scenario = +b.dataset.s; $$("#scen button").forEach(x => x.classList.toggle("on", x === b)); playbook(); });
+  playbook();
+  ["setup", "amc", "years"].forEach(id => $("#" + id).addEventListener("input", calc)); calc();
+  if ($("#personas")) $("#personas").innerHTML = (state.config.demo_users || []).map(u => `<button class="persona" data-key="${esc(u.key)}"><strong>${esc(u.name)}</strong><span>${personaHint(u.key)}</span><br><em class="${esc(u.role)}">${esc(roleName(u.role))}</em></button>`).join("");
+  $$(".persona").forEach(b => b.onclick = () => demoLogin(b.dataset.key));
+  $("#login-form")?.addEventListener("submit", passwordLogin);
+  observeReveals(); startParallax(); animateV();
+}
+function personaHint(k) { return {lina:"Logs incoming requests (intake).", alex:"Calls the saved contact and records the callback.", sam:"Second-person approver.", noor:"Second-person approver.", priya:"Kill-switch, holds, rollback, users, supplier import."}[k] || ""; }
+function flowSvg() {
+  const xs = [20, 228, 436, 644, 852];
+  return `<svg class="flow-svg" viewBox="0 0 1040 250" role="list" aria-label="Verification flow">
+    <defs><linearGradient id="lane" gradientUnits="userSpaceOnUse" x1="110" y1="0" x2="940" y2="0"><stop offset="0" stop-color="#65d8bc"/><stop offset="1" stop-color="#2a9a85"/></linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#0d2630" flood-opacity=".28"/></filter></defs>
+    <path d="M110 226 H 940" stroke="#cfe0e2" stroke-width="6" stroke-linecap="round"/>
+    <path id="flow-progress" d="M110 226 H 940" stroke="url(#lane)" stroke-width="10" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+    ${FLOW.map((f, i) => `<g class="flow-node" data-i="${i}" tabindex="0" role="listitem" aria-label="Step ${i + 1}: ${f[0]}" transform="translate(${xs[i]} 60)" filter="url(#sh)">
+      <rect width="168" height="130" rx="20" fill="#153b47" stroke="#2f6170" stroke-width="2"/>
+      <text x="20" y="38" fill="#65d8bc" font-size="22" font-weight="800">0${i + 1}</text>
+      ${wrapText(f[0], 20, 72, 15).map(([t, y]) => `<text x="20" y="${y}" fill="#f1faf7" font-size="16" font-weight="700">${t}</text>`).join("")}
+    </g>`).join("")}
+    <circle id="flow-dot" r="9" cy="226" cx="110" fill="#ffd166" stroke="#0d2630" stroke-width="3"/>
+  </svg>`;
+}
+function wrapText(text, x, y, max) { const words = text.split(" "), lines = []; let line = ""; for (const w of words) { if ((line + " " + w).trim().length > max) { lines.push(line.trim()); line = w; } else line += " " + w; } lines.push(line.trim()); return lines.map((l, i) => [esc(l), y + i * 21]); }
+function selectFlow(i) {
+  state.flowStep = i; const f = FLOW[i];
+  $$(".flow-node").forEach(n => n.classList.toggle("sel", +n.dataset.i === i));
+  const d = $("#flow-detail"); if (!d) return;
+  d.innerHTML = `<div class="num">0${i + 1}</div><div><h3>${esc(f[0])}</h3><p>${esc(f[1])}</p><div class="enf">✓ ${esc(f[2])}</div></div>`;
+  const p = i / 4; $("#flow-progress")?.setAttribute("stroke-dashoffset", String(1 - p)); $("#flow-dot")?.setAttribute("cx", String(110 + 830 * p));
+}
+function archSvg() {
+  const box = (x, y, w, h, title, sub, accent) => `<g transform="translate(${x} ${y})"><rect width="${w}" height="${h}" rx="16" fill="${accent ? "#1f5260" : "#163f4b"}" stroke="${accent ? "#65d8bc" : "#2f6170"}" stroke-width="2"/><text x="${w / 2}" y="${h / 2 - 4}" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">${title}</text><text x="${w / 2}" y="${h / 2 + 16}" text-anchor="middle" fill="#a9c9c4" font-size="12">${sub}</text></g>`;
+  const lane = (d) => `<path class="lane" d="${d}" fill="none" stroke="#65d8bc" stroke-width="2.2" stroke-dasharray="7 9"/>`;
+  return `<svg viewBox="0 0 1040 300" role="img" aria-label="Deployment architecture">
+    ${lane("M190 70 H 300")}${lane("M190 230 H 300")}${lane("M520 150 H 610")}${lane("M830 150 H 900")}${lane("M410 112 V 188")}
+    ${box(20, 30, 170, 80, "ERP export", "SAP · Oracle · Zoho · Tally", false)}
+    ${box(20, 190, 170, 80, "Finance staff", "maker · checker · admin", false)}
+    ${box(300, 30, 220, 82, "Supplier master", "IBAN · TRN · callback contact", true)}
+    ${box(300, 188, 220, 82, "portal.yourcompany.ae", "TLS · sessions · RBAC", true)}
+    ${box(610, 105, 220, 90, "VerifyDesk service", "rules · triage · 403 / 409 / 423", true)}
+    ${box(900, 40, 125, 90, "Hash-chained", "audit log", false)}
+    ${box(900, 170, 125, 90, "PDF + JSON", "exports · snapshots", false)}
+    ${lane("M830 140 C 860 140, 870 85, 900 85")}${lane("M830 160 C 860 160, 870 215, 900 215")}
+  </svg>`;
+}
+function calc() {
+  const setup = +$("#setup").value, rate = +$("#amc").value, years = +$("#years").value, amc = setup * rate / 100;
+  $("#setup-v").textContent = aed(setup); $("#amc-v").textContent = rate + "%"; $("#years-v").textContent = years + (years > 1 ? " years" : " year");
+  $("#calc-out").innerHTML = [["Advance on signature (50%)", aed(setup / 2)], ["Balance on go-live", aed(setup / 2)], ["Annual maintenance", aed(amc) + " / yr"], [`${years}-year total`, aed(setup + amc * years)]]
+    .map(([k, v]) => `<div><small>${k}</small><strong>${v}</strong></div>`).join("");
+}
+function playbook() { const s = SCENARIOS[state.scenario]; $("#playbook").innerHTML = `<div class="eyebrow">Playbook</div><h3 style="color:#fff;margin-top:6px">${esc(s[0])}</h3><ol>${s[2].map(([k, v]) => `<li><b>${esc(k)}.</b> ${esc(v)}</li>`).join("")}</ol>`; }
+
+/* reveal + zoom-parallax */
+let io;
+function observeReveals() {
+  io?.disconnect();
+  if (reduced.matches) { $$(".reveal").forEach(e => e.classList.add("in")); return; }
+  io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold: .14});
+  $$(".reveal").forEach(e => io.observe(e));
+}
+let pxFrame = 0, pxCur = 0, flowCur = 0, running = false;
+function stopParallax() { running = false; cancelAnimationFrame(pxFrame); }
+function startParallax() {
+  if (reduced.matches) { $$(".chapter").forEach(c => c.classList.add("on")); return; }
+  running = true;
+  const hero = $("#hero"), photo = $("#hero-photo"), shade = $("#hero-shade"), copy = $("#hero-copy"), grid = $("#hero-grid"), chapters = $$(".chapter"), plane = $("#flow-plane"), cards = $$(".zoomcard");
+  const tick = () => {
+    if (!running) return;
+    const vh = innerHeight, rect = hero.getBoundingClientRect(), span = Math.max(1, hero.offsetHeight - vh);
+    const target = Math.min(1, Math.max(0, -rect.top / span));
+    pxCur += (target - pxCur) * .085;
+    const p = pxCur, e = p * p * (3 - 2 * p);
+    photo.style.transform = `scale(${1 + e * .42}) translate3d(${-e * 3}%, ${-e * 4}%, 0)`;
+    photo.style.filter = `saturate(${1 - e * .35}) brightness(${1 - e * .45}) blur(${e * 3}px)`;
+    shade.style.opacity = String(.85 + e * .15);
+    copy.style.transform = `translateY(calc(-50% - ${e * 90}px)) scale(${1 - e * .12})`;
+    copy.style.opacity = String(1 - Math.max(0, (p - .55) / .4));
+    grid.style.opacity = String(Math.min(1, e * 1.6) * .9);
+    grid.style.transform = `perspective(700px) rotateX(${58 - e * 10}deg) translateY(${30 - e * 22}%)`;
+    chapters.forEach((c, i) => c.classList.toggle("on", p > .12 + i * .2));
+    if (plane) {
+      const r = plane.getBoundingClientRect(), t = Math.min(1, Math.max(0, 1 - (r.top - vh * .2) / (vh * .7)));
+      flowCur += (t - flowCur) * .08;
+      plane.style.setProperty("--tilt", `${28 - flowCur * 24}deg`); plane.style.setProperty("--yaw", `${-12 + flowCur * 10}deg`);
+    }
+    for (const c of cards) { const r = c.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) continue; const k = Math.min(1, Math.max(0, (vh - r.top) / (vh * .75))); c.style.transform = `scale(${.94 + k * .06})`; }
+    pxFrame = requestAnimationFrame(tick);
+  };
+  pxFrame = requestAnimationFrame(tick);
+}
+function animateV() {
+  const path = $("#vpath"); if (!path || reduced.matches) return;
+  const a = [1,1,13,1,32,57,51,1,63,1,39,72,25,72], b = [1,36,9,28,25,44,55,9,63,16,26,61,19,54], start = performance.now() + 400;
+  const step = now => { const t = Math.min(1, Math.max(0, (now - start) / 1650)); if (!path.isConnected) return; if (t === 1) { path.setAttribute("d", "M1 1 L13 1 L32 57 L51 1 L63 1 L39 72 L25 72 Z"); path.style.fill = ""; return; }
+    const ph = Math.min(1, t / .37, (1 - t) / .38), m = ph * ph * (3 - 2 * ph), pts = a.map((c, i) => c + (b[i] - c) * m), s = [];
+    for (let i = 0; i < pts.length; i += 2) s.push(pts[i].toFixed(2) + " " + pts[i + 1].toFixed(2));
+    path.setAttribute("d", "M" + s.join(" L") + " Z"); path.style.fill = `rgb(${246 - 82 * m},${243 - 15 * m},${232 - 44 * m})`; requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+
+/* ---------- auth ---------- */
+async function demoLogin(key) {
+  try { const r = await api("auth/demo", {method: "POST", body: {key}}); state.csrf = r.csrf; state.user = r.user; toast(`Signed in as ${r.user.name} (${roleName(r.user.role)}).`); go(r.user.role === "admin" ? "admin" : "inbox"); }
+  catch (e) { toast(e.message); }
+}
+async function passwordLogin(e) {
+  e.preventDefault(); $("#login-err").textContent = "";
+  try { const r = await api("auth/login", {method: "POST", body: {email: $("#email").value, password: $("#password").value}}); state.csrf = r.csrf; state.user = r.user; go("inbox"); }
+  catch (err) { $("#login-err").textContent = err.message; }
+}
+async function signOut() {
+  try { await api("auth/logout", {method: "POST", quiet: true}); } catch {}
+  state.user = null; state.selected = null; go(state.config?.sandbox ? "signin" : "overview");
+}
+
+/* ---------- inbox ---------- */
+async function renderInbox() {
+  const [requests, suppliers] = await Promise.all([api("requests"), api("suppliers")]);
+  state.requests = requests; state.suppliers = suppliers;
+  const by = state.metrics?.by_status || {};
+  const statuses = ["Needs verification", "Awaiting approval", "Approved", "Rejected", "Frozen"];
+  $("#main").innerHTML = `<div class="ws wrap">
+    <div class="ws-head"><div><div class="eyebrow">Verification inbox</div><h1>Supplier bank-detail changes</h1><p class="muted" style="margin:6px 0 0">Signed in as <strong>${esc(state.user.name)}</strong> · ${esc(roleName(state.user.role))}</p></div>
+      <div class="btns">${state.user.role === "maker" ? `<button class="btn dark" id="new-req">+ Log a change request</button>` : ""}<button class="btn ghost" id="guide">How it works</button></div></div>
+    <div class="metrics">${statuses.map(s => `<button class="metric" data-status="${s}" aria-pressed="${state.filter === s}"><span>${s}</span><strong>${String(by[s] || 0).padStart(2, "0")}</strong></button>`).join("")}</div>
+    <div class="work"><section class="panel"><div class="panel-h"><h3>Requests</h3><small class="muted">${state.filter ? esc(state.filter) : "All statuses"}</small></div><div id="list"></div></section>
+    <section class="panel" id="detail" aria-live="polite"></section></div></div>`;
+  $$(".metric").forEach(b => b.onclick = () => { state.filter = state.filter === b.dataset.status ? null : b.dataset.status; renderInbox(); });
+  $("#new-req")?.addEventListener("click", openNewRequest);
+  $("#guide").onclick = () => go("flow");
+  const rows = requests.filter(r => !state.filter || r.status === state.filter);
+  if (!rows.some(r => r.ref === state.selected)) state.selected = rows[0]?.ref || null;
+  $("#list").innerHTML = rows.length ? rows.map(r => `<button class="req ${r.ref === state.selected ? "sel" : ""}" data-ref="${esc(r.ref)}"><div class="row1"><small>${esc(r.ref)}</small>${badge(r.status)}</div><strong>${esc(r.supplier.name)}</strong><p><span class="risk ${esc(r.risk_level)}">${esc(r.risk_level)} ${r.risk_score}</span> &nbsp;${esc(r.proposed_bank_name || "Bank " + r.proposed_bank_code)} · …${esc(r.proposed_iban.slice(-4))}</p></button>`).join("") : `<div class="empty">No requests here.</div>`;
+  $$(".req").forEach(b => b.onclick = () => { state.selected = b.dataset.ref; $$(".req").forEach(x => x.classList.toggle("sel", x === b)); renderDetail(); });
+  renderDetail();
+}
+async function renderDetail() {
+  const box = $("#detail"); if (!box) return;
+  if (!state.selected) { box.innerHTML = `<div class="empty">Select a request.</div>`; return; }
+  const r = await api("requests/" + encodeURIComponent(state.selected)), s = r.supplier, t = r.triage, can = r.can;
+  const closed = ["Approved", "Rejected"].includes(r.status);
+  const done = (k) => k ? "done" : "";
+  box.innerHTML = `<div class="detail">
+    <div class="detail-h"><div><small class="muted">${esc(r.ref)} · logged ${when(r.created_at)} by ${esc(r.initiated_by?.name)}</small><h2>${esc(s.name)}</h2></div>${badge(r.status)}</div>
+    <div class="track"><span class="done"><i>✓</i>Logged</span><span class="${done(r.verifier)}"><i>${r.verifier ? "✓" : "2"}</i>Callback${r.verifier ? " · " + esc(r.verifier.name) : ""}</span><span class="${done(r.approver)}"><i>${r.approver ? "✓" : "3"}</i>Approval${r.approver ? " · " + esc(r.approver.name) : ""}</span></div>
+    <div class="brief ${esc(t.level)}"><strong>Triage briefing · <span class="risk ${esc(t.level)}">${esc(t.level)} ${t.score}/100</span></strong>
+      <p style="margin:8px 0 0;font-size:14px">${esc(t.briefing)}</p>
+      <ul>${t.signals.map(g => `<li>${esc(g.label)}${g.evidence ? ` <span>— ${esc(g.evidence)}</span>` : ""}</li>`).join("")}</ul>
+      ${t.ai_summary ? `<div class="ai"><strong>AI-assisted summary (advisory)</strong><br>${esc(t.ai_summary)}</div>` : ""}
+      <small>${esc(t.advisory)}</small></div>
+    <div class="compare">
+      <div><p class="lbl">Supplier master (locked)</p>${fld("Saved domain", esc(s.domain))}${fld("Verified IBAN", esc(maskIban(s.iban)), true)}${fld("Bank", esc(s.bank_name || s.bank_code))}${fld("Callback contact", esc(s.contact_name) + "<br>" + esc(s.contact_phone))}${fld("TRN", esc(s.trn), true)}${s.payment_hold ? `<span class="hold">PAYMENT HOLD</span>` : ""}</div>
+      <div><p class="lbl">Requested change (unverified)</p>${fld("Sender", esc(r.sender_email))}${fld("Proposed IBAN", esc(r.proposed_iban.replace(/(.{4})/g, "$1 ")), true)}${fld("Bank", esc(r.proposed_bank_name || "Unknown code " + r.proposed_bank_code))}${fld("Source", "Incoming message — not proof of anything")}</div>
+    </div>
+    <p class="lbl" style="margin-top:18px">Message as received</p><div class="msg">${esc(r.message)}</div>
+    <section class="act">${actionArea(r, can, closed)}</section>
+    <div class="events"><p class="lbl">Hash-chained activity · ${r.events.length} events</p>${r.events.map(e => `<div class="ev"><strong>${esc(e.action.replace("request.", "").replace(/_/g, " "))}</strong><small>${esc(e.actor_name)} · ${esc(roleName(e.actor_role))} · ${when(e.occurred_at)}</small>${e.payload.note ? `<p>${esc(e.payload.note)}</p>` : ""}<span class="hash">#${e.seq} · ${esc(e.event_hash.slice(0, 24))}…</span></div>`).join("")}</div>
+  </div>`;
+  wireActions(r);
+}
+function actionArea(r, can, closed) {
+  if (closed) return `<div class="closed ${r.status === "Rejected" ? "rej" : ""}"><strong>${r.status === "Approved" ? "Approved — supplier master updated." : "Rejected — the supplier master was not changed."}</strong><br>VerifyDesk never releases payments; your payment run uses the master record.</div>`;
+  let html = "";
+  if (can.verify) html += `<h3>Record the independent callback</h3><p class="muted" style="font-size:14px">Call <strong>${esc(r.supplier.contact_name)}</strong> on <strong>${esc(r.supplier.contact_phone)}</strong> (saved number). Ask them to read back the last four digits of their new IBAN.</p>
+      <label class="check"><input type="checkbox" id="used-saved"> I called the saved contact on the saved number, not a number from this request.</label>
+      <label class="lbl" for="suffix" style="display:block;margin-top:12px">Last four digits the supplier read back</label><input class="in" id="suffix" inputmode="numeric" maxlength="4" style="max-width:140px">`;
+  if (can.approve) html += `<h3>Second-person approval</h3><p class="muted" style="font-size:14px">Review the callback evidence in the activity below and compare the proposed IBAN.</p><label class="check"><input type="checkbox" id="attest"> I reviewed the callback evidence and the proposed IBAN.</label>`;
+  if (!can.verify && !can.approve) html += `<div class="wait"><strong>Waiting for another person.</strong><br>${esc(can.reason || "")}</div>`;
+  if (can.verify || can.approve || can.reject) html += `<label class="lbl" for="note" style="display:block;margin-top:14px">${can.verify ? "Callback evidence" : can.approve ? "Approval" : "Rejection"} note</label><textarea class="in" id="note" maxlength="1000" placeholder="What did you check, and what was the outcome? (12 characters minimum)"></textarea><p class="err" id="act-err" role="alert"></p>
+    <div class="btns">${can.verify ? `<button class="btn dark" data-act="verify">Record callback</button><button class="btn danger" data-act="callback-failed">Close as failed callback</button>` : ""}${can.approve ? `<button class="btn dark" data-act="approve">Approve change</button>` : ""}${can.reject && !can.verify ? `<button class="btn danger" data-act="reject">Reject request</button>` : ""}
+</div>`;
+  if (state.config?.sandbox && r.status === "Awaiting approval" && state.user.role !== "checker") html += `<p class="fine">Sandbox tip: switch persona to Sam or Noor to approve. Only a checker who neither logged nor verified the request can approve; anything else, including a direct API call, gets HTTP 403.</p>`;
+  return html;
+}
+function wireActions(r) {
+  $$("[data-act]").forEach(b => b.onclick = async () => {
+    const act = b.dataset.act, body = {note: $("#note").value, version: r.version, attest: !!$("#attest")?.checked, used_saved_contact: !!$("#used-saved")?.checked, confirmed_suffix: $("#suffix")?.value || ""};
+    if (act === "approve" && !body.attest) { $("#act-err").textContent = "Tick the review confirmation first."; return; }
+    b.disabled = true;
+    try { await api(`requests/${encodeURIComponent(r.ref)}/${act}`, {method: "POST", body}); toast({verify: "Callback recorded. A checker can now approve.", approve: "Approved. Supplier master updated and the trail sealed.", reject: "Request rejected.", "callback-failed": "Closed as a failed callback."}[act]); render(); }
+    catch (e) { $("#act-err").textContent = `${e.status ? e.status + " · " : ""}${e.message}`; b.disabled = false; }
+  });
+}
+function openNewRequest() {
+  $("#dlgbody").innerHTML = `<div class="dlg-h"><h2>Log a change request</h2><button id="dlg-x" aria-label="Close">×</button></div>
+    <p class="muted" style="margin:0 0 6px;font-size:14px">Enter the request exactly as received. Logging it changes nothing; another maker must make the callback.</p>
+    <form id="nr"><div class="grid2"><div><label for="nr-sup">Supplier</label><select class="in" id="nr-sup">${state.suppliers.map(s => `<option value="${esc(s.code)}">${esc(s.code)} · ${esc(s.name)}</option>`).join("")}</select></div>
+      <div><label for="nr-from">Sender e-mail</label><input class="in" id="nr-from" type="email" required maxlength="254" placeholder="accounts@supplier.ae"></div></div>
+      <label for="nr-iban">Proposed IBAN</label><input class="in mono" id="nr-iban" required maxlength="40" placeholder="AE07 0331 2345 6789 0123 456" autocomplete="off"><div class="ibanfb" id="ibanfb"></div>
+      <label for="nr-msg">Message as received</label><textarea class="in" id="nr-msg" required maxlength="4000"></textarea>
+      <div class="preview" id="preview"></div><p class="err" id="nr-err" role="alert"></p>
+      <div class="btns"><button class="btn dark">Log request</button><button type="button" class="btn ghost" id="nr-cancel">Cancel</button></div></form>`;
+  const d = $("#dlg"); d.showModal();
+  $("#dlg-x").onclick = $("#nr-cancel").onclick = () => d.close();
+  let timer;
+  const refresh = () => { clearTimeout(timer); timer = setTimeout(async () => {
+    const iban = $("#nr-iban").value.trim();
+    if (iban) { try { const v = await api("validate/iban?value=" + encodeURIComponent(iban)); const fb = $("#ibanfb"); fb.className = "ibanfb " + (v.valid ? "ok" : "no"); fb.textContent = v.valid ? `✓ Valid UAE IBAN · ${v.bank_name || "bank code " + v.bank_code}${v.warnings.length ? " · " + v.warnings[0] : ""}` : "✕ " + v.errors.join(" "); } catch {} }
+    const body = {supplier_code: $("#nr-sup").value, sender_email: $("#nr-from").value, proposed_iban: iban, message: $("#nr-msg").value};
+    if (body.sender_email && body.message.length > 11) { try { const t = await api("triage/preview", {method: "POST", body}); $("#preview").innerHTML = `<div class="brief ${esc(t.level)}"><strong>Live triage · <span class="risk ${esc(t.level)}">${esc(t.level)} ${t.score}/100</span></strong><ul>${t.signals.map(g => `<li>${esc(g.label)}${g.evidence ? ` <span>— ${esc(g.evidence)}</span>` : ""}</li>`).join("")}</ul><small>${esc(t.advisory)}</small></div>`; } catch {} }
+  }, 280); };
+  ["nr-sup", "nr-from", "nr-iban", "nr-msg"].forEach(id => $("#" + id).addEventListener("input", refresh));
+  $("#nr").onsubmit = async e => { e.preventDefault(); $("#nr-err").textContent = "";
+    try { const r = await api("requests", {method: "POST", body: {supplier_code: $("#nr-sup").value, sender_email: $("#nr-from").value, proposed_iban: $("#nr-iban").value, message: $("#nr-msg").value}}); d.close(); state.selected = r.ref; state.filter = null; toast(`${r.ref} logged · ${r.triage.level} risk. Another maker must now call the supplier.`); render(); }
+    catch (err) { $("#nr-err").textContent = err.message; } };
+}
+
+/* ---------- suppliers ---------- */
+async function renderSuppliers() {
+  const suppliers = await api("suppliers"), admin = state.user.role === "admin";
+  $("#main").innerHTML = `<div class="ws wrap"><div class="ws-head"><div><div class="eyebrow">Supplier master</div><h1>Verified supplier records</h1><p class="muted" style="margin:6px 0 0">Callback contacts and IBANs are locked here. They change only through an approved request, a validated import of a new supplier, or an admin rollback.</p></div></div>
+    ${admin ? `<div class="card" style="margin-bottom:16px"><h3>Import suppliers from ERP / CSV</h3><p class="muted" style="font-size:14px">Columns: <span class="mono">code,name,trn,domain,contact_name,contact_phone,contact_email,iban</span>. Each row is validated (IBAN checksum, TRN format, duplicate IBANs). Existing suppliers are never overwritten.</p><textarea class="in mono" id="csv" placeholder="code,name,trn,domain,contact_name,contact_phone,contact_email,iban"></textarea><div class="btns"><button class="btn dark" id="import">Validate &amp; import</button><button class="btn ghost" id="sample">Insert sample row</button></div><div id="import-out" class="fine"></div></div>` : ""}
+    <div class="sup-grid">${suppliers.map(s => `<section class="card sup"><div style="display:flex;justify-content:space-between;align-items:center"><small class="muted">${esc(s.code)}</small>${s.payment_hold ? `<span class="hold">PAYMENT HOLD</span>` : ""}</div><h3>${esc(s.name)}</h3>
+      ${fld("Verified IBAN", esc(maskIban(s.iban)), true)}${fld("Bank", esc(s.bank_name || s.bank_code))}${fld("TRN", esc(s.trn), true)}${fld("Domain", esc(s.domain))}${fld("Callback contact", esc(s.contact_name) + " · " + esc(s.contact_phone))}${fld("Verified", when(s.verified_at))}
+      <div class="btns"><button class="btn ghost" data-hist="${esc(s.code)}">History</button>${admin ? `<button class="btn ghost" data-hold="${esc(s.code)}" data-on="${s.payment_hold ? 0 : 1}">${s.payment_hold ? "Lift hold" : "Payment hold"}</button><button class="btn danger" data-rb="${esc(s.code)}">Roll back IBAN</button>` : ""}</div><div class="fine" id="h-${esc(s.code)}"></div></section>`).join("")}</div></div>`;
+  $$("[data-hist]").forEach(b => b.onclick = async () => { const h = await api(`suppliers/${encodeURIComponent(b.dataset.hist)}/history`); $("#h-" + CSS.escape(b.dataset.hist)).innerHTML = h.map(x => `<div class="mono">${esc(maskIban(x.iban))} · ${esc(x.source.replace(/_/g, " "))} · ${when(x.from)}${x.to ? " → " + when(x.to) : " → current"}</div>`).join(""); });
+  $$("[data-hold]").forEach(b => b.onclick = () => askNote(b.dataset.on === "1" ? "Place a payment hold" : "Lift the payment hold", "Why?", async note => { await api(`suppliers/${encodeURIComponent(b.dataset.hold)}/hold`, {method: "POST", body: {hold: b.dataset.on === "1", note}}); toast("Payment hold updated."); render(); }));
+  $$("[data-rb]").forEach(b => b.onclick = () => askNote("Roll back to the last verified IBAN", "Incident reason (the supplier is also placed on payment hold)", async note => { const r = await api(`suppliers/${encodeURIComponent(b.dataset.rb)}/rollback`, {method: "POST", body: {note}}); toast(`Rolled back to ${r.iban}; payment hold placed.`); render(); }));
+  $("#sample")?.addEventListener("click", () => { $("#csv").value = "code,name,trn,domain,contact_name,contact_phone,contact_email,iban\nSUP-010,Oasis Print House LLC,100900112200003,oasisprint.ae,Hana Saeed,+971 4 555 0110,hana.saeed@oasisprint.ae,AE460260001015333439201"; });
+  $("#import")?.addEventListener("click", async () => { try { const r = await api("suppliers/import", {method: "POST", body: {csv: $("#csv").value}}); $("#import-out").innerHTML = `Added: ${r.added.map(esc).join(", ") || "none"}${r.errors.length ? "<br>Rejected rows:<br>" + r.errors.map(e => `line ${e.line}${e.code ? " (" + esc(e.code) + ")" : ""}: ${esc(e.error)}`).join("<br>") : ""}`; if (r.added.length) setTimeout(render, 1600); } catch (e) { $("#import-out").textContent = e.message; } });
+}
+function askNote(title, label, run) {
+  $("#dlgbody").innerHTML = `<div class="dlg-h"><h2>${esc(title)}</h2><button id="dlg-x" aria-label="Close">×</button></div><form id="nf"><label for="nf-note">${esc(label)}</label><textarea class="in" id="nf-note" required maxlength="1000"></textarea><p class="err" id="nf-err" role="alert"></p><div class="btns"><button class="btn dark">Confirm</button><button type="button" class="btn ghost" id="nf-c">Cancel</button></div></form>`;
+  const d = $("#dlg"); d.showModal(); $("#dlg-x").onclick = $("#nf-c").onclick = () => d.close();
+  $("#nf").onsubmit = async e => { e.preventDefault(); try { await run($("#nf-note").value); d.close(); } catch (err) { $("#nf-err").textContent = `${err.status ? err.status + " · " : ""}${err.message}`; } };
+}
+
+/* ---------- audit chain ---------- */
+async function renderAudit() {
+  const [events, chain] = await Promise.all([api("audit?limit=300"), api("audit/verify")]);
+  $("#main").innerHTML = `<div class="ws wrap"><div class="ws-head"><div><div class="eyebrow">Tamper-evident audit</div><h1>Hash-chained activity log</h1><p class="muted" style="margin:6px 0 0">Append-only at the database level. Each event's SHA-256 hash covers the previous hash, so any edit, deletion or reordering breaks the chain from that point on.</p></div>
+    <div class="btns"><button class="btn ghost" id="reverify">Re-verify chain</button><button class="btn dark" id="pdf">Executive PDF</button><button class="btn ghost" id="json">JSON bundle</button></div></div>
+    <div id="chain">${chainBanner(chain)}</div>
+    <div class="panel" style="overflow:auto"><table class="log"><thead><tr><th>#</th><th>When</th><th>Who</th><th>Action</th><th>Entity</th><th>Event hash / previous</th></tr></thead><tbody>
+    ${events.map(e => `<tr><td>${e.seq}</td><td>${when(e.occurred_at)}</td><td>${esc(e.actor_name)}<br><small class="muted">${esc(roleName(e.actor_role))}</small></td><td>${esc(e.action)}${e.payload.note ? `<br><small class="muted">${esc(e.payload.note)}</small>` : ""}</td><td>${esc(e.entity_type)} ${esc(e.entity_ref)}</td><td class="mono">${esc(e.event_hash.slice(0, 20))}…<br><span class="muted">← ${esc(e.prev_hash.slice(0, 20))}…</span></td></tr>`).join("")}
+    </tbody></table></div></div>`;
+  $("#reverify").onclick = async () => { $("#chain").innerHTML = chainBanner(await api("audit/verify")); toast("Chain re-verified."); };
+  $("#pdf").onclick = () => download("export/pdf", "verifydesk-compliance-report.pdf");
+  $("#json").onclick = () => download("export/json", "verifydesk-compliance.json");
+}
+function chainBanner(c) { return c.valid ? `<div class="chain-ok good"><strong>✓ Chain intact</strong> ${c.events} events verified · head <span class="mono">${esc((c.head || "").slice(0, 32))}…</span></div>` : `<div class="chain-ok bad"><strong>✕ Chain broken at event ${c.broken_at}</strong> ${esc(c.reason)}</div>`; }
+async function download(path, name) {
+  try { const res = await api(path, {raw: true}); const blob = await res.blob(); const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000); toast("Export ready. The export itself was recorded in the chain."); }
+  catch (e) { toast(e.message); }
+}
+
+/* ---------- admin ---------- */
+async function renderAdmin() {
+  if (state.user.role !== "admin") return go("inbox");
+  const [users, m] = await Promise.all([api("admin/users"), api("metrics")]);
+  $("#main").innerHTML = `<div class="ws wrap"><div class="ws-head"><div><div class="eyebrow">Administration</div><h1>Controls &amp; incident response</h1><p class="muted" style="margin:6px 0 0">Admins run the controls but can never approve a bank change.</p></div></div>
+  <div class="admin-grid">
+    <section class="card"><h3>Kill-switch</h3><div class="switch-big"><span class="dot ${m.frozen ? "on" : ""}"></span><strong>${m.frozen ? "ACTIVE — all pending IBAN changes frozen" : "Inactive — workflow running normally"}</strong></div>
+      <p class="muted" style="font-size:14px">Freezing moves every open request to <em>Frozen</em> and blocks callbacks, approvals and new requests with HTTP 423. Lifting it restores each request to the step it was on.</p>
+      <button class="btn ${m.frozen ? "dark" : "danger"}" id="kill">${m.frozen ? "Lift the freeze" : "Freeze all pending IBAN changes"}</button></section>
+    <section class="card"><h3>Incident shortcuts</h3><p class="muted" style="font-size:14px">Payment holds and rollback to the last verified IBAN are on each supplier card. Export the audit chain for your bank or the police from the Audit chain page.</p>
+      <div class="btns"><button class="btn ghost" data-go="suppliers">Supplier master</button><button class="btn ghost" data-go="audit">Audit chain &amp; exports</button></div>
+      ${state.config.sandbox ? `<hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><h3>Sandbox reset</h3><p class="muted" style="font-size:14px">Drops and re-seeds the sandbox database. Only available in Live Sandbox Mode.</p><button class="btn ghost" id="reset">Reset sandbox data</button>` : ""}</section>
+    <section class="card" style="grid-column:1/-1"><h3>People &amp; roles</h3><div style="overflow:auto"><table class="log"><thead><tr><th>Name</th><th>E-mail</th><th>Role</th><th>Status</th><th></th></tr></thead><tbody>
+      ${users.map(u => `<tr><td>${esc(u.name)}</td><td>${esc(u.email)}</td><td>${esc(roleName(u.role))}</td><td>${u.active ? "Active" : "Deactivated"}</td><td>${u.id !== state.user.id ? `<button class="btn ghost" style="padding:6px 10px" data-user="${u.id}" data-active="${u.active ? 0 : 1}">${u.active ? "Deactivate" : "Reactivate"}</button>` : ""}</td></tr>`).join("")}</tbody></table></div>
+      <form id="nu" class="grid2" style="margin-top:14px;align-items:end"><div><label class="lbl" for="nu-name">Name</label><input class="in" id="nu-name" required></div><div><label class="lbl" for="nu-email">E-mail</label><input class="in" id="nu-email" type="email" required></div>
+      <div><label class="lbl" for="nu-role">Role</label><select class="in" id="nu-role"><option value="maker">Maker / Verifier</option><option value="checker">Checker / Approver</option><option value="admin">Admin</option></select></div><div><label class="lbl" for="nu-pass">Initial password (12+ chars, mixed case, digit)</label><input class="in" id="nu-pass" type="password" required minlength="12"></div>
+      <div><button class="btn dark">Add user</button></div><p class="err" id="nu-err" role="alert"></p></form></section>
+  </div></div>`;
+  $("#kill").onclick = () => askNote(m.frozen ? "Lift the freeze" : "Freeze all pending IBAN changes", "Incident note (recorded in the audit chain)", async note => { const r = await api(m.frozen ? "admin/unfreeze" : "admin/freeze", {method: "POST", body: {note}}); toast(m.frozen ? `Freeze lifted; ${r.restored.length} requests restored.` : `Kill-switch active; ${r.frozen.length} requests frozen.`); render(); });
+  $("#reset")?.addEventListener("click", async () => { if (!confirm("Reset all sandbox data? Everyone is signed out.")) return; await api("sandbox/reset", {method: "POST"}); state.user = null; toast("Sandbox restored."); go("signin"); });
+  $$("[data-user]").forEach(b => b.onclick = async () => { try { await api(`admin/users/${b.dataset.user}/active`, {method: "POST", body: {active: b.dataset.active === "1"}}); render(); } catch (e) { toast(e.message); } });
+  $("#nu").onsubmit = async e => { e.preventDefault(); try { await api("admin/users", {method: "POST", body: {name: $("#nu-name").value, email: $("#nu-email").value, role: $("#nu-role").value, password: $("#nu-pass").value}}); toast("User added."); render(); } catch (err) { $("#nu-err").textContent = err.message; } };
+}
+
+/* ---------- boot ---------- */
+async function boot() {
+  try { state.config = await api("config"); }
+  catch { $("#main").innerHTML = `<div class="offline"><div class="eyebrow">Service unavailable</div><h2>The verification service could not be reached.</h2><p class="muted">VerifyDesk enforces every rule on its server, so the workspace does not run without it. Refresh in a moment; if it persists, the administrator should check the <span class="mono">/api/health</span> endpoint.</p><button class="btn dark" onclick="location.reload()">Retry</button></div>`; return; }
+  try { const me = await api("auth/me", {quiet: true}); state.user = me.user; } catch {}
+  state.view = state.user ? "inbox" : "overview";
+  render();
+}
+boot();
+</script>
+</body>
+</html>
