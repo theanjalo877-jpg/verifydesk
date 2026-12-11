@@ -14,7 +14,7 @@ from . import audit, export, services, triage
 from .config import Settings, load_settings
 from .db import create_schema, drop_schema, make_engine, sessions as sessions_t, users as users_t, utcnow, write_transaction
 from .security import LoginThrottle, new_token, token_hash, verify_password
-from .seed import DEMO_USERS, seed_sandbox
+from .seed import DEMO_USERS, seed_demo_request, seed_sandbox
 from .uae import validate_trn, validate_uae_iban
 
 SESSION_COOKIE, CSRF_COOKIE, CSRF_HEADER = "vd_session", "vd_csrf", "x-csrf-token"
@@ -141,7 +141,12 @@ def create_api(settings: Settings | None = None) -> FastAPI:
                                                     expires_at=now + timedelta(hours=settings.session_hours)))
             audit.append(conn, actor=_actor(user_row), action="auth.signed_in", entity_type="user",
                          entity_ref=user_row.email, payload={"method": "demo" if user_row.demo_key and settings.sandbox else "password"})
-        response = JSONResponse({"user": services.user_dict(user_row), "csrf": csrf})
+        # The token is also returned in the body: embedded deployments (Streamlit Community Cloud
+        # frames the app cross-site) often withhold SameSite cookies, so the portal sends it as a
+        # Bearer header instead. A header is never attached by the browser on its own, so
+        # Bearer-authenticated requests are not exposed to CSRF.
+        response = JSONResponse({"user": services.user_dict(user_row), "csrf": csrf, "token": token,
+                                 "expires_in": settings.session_hours * 3600})
         secure = _secure(request)
         max_age = settings.session_hours * 3600
         response.set_cookie(SESSION_COOKIE, token, max_age=max_age, httponly=True, samesite="strict", secure=secure, path="/")
@@ -151,8 +156,16 @@ def create_api(settings: Settings | None = None) -> FastAPI:
     def _actor(row) -> dict:
         return {"id": row.id, "name": row.name, "role": row.role, "email": row.email}
 
+    def _bearer(request: Request) -> str | None:
+        auth = request.headers.get("authorization", "")
+        return auth[7:].strip() or None if auth[:7].lower() == "bearer " else None
+
+    def _session_token(request: Request) -> str | None:
+        return _bearer(request) or request.cookies.get(SESSION_COOKIE)
+
     def current_actor(request: Request) -> dict:
-        token = request.cookies.get(SESSION_COOKIE)
+        bearer = _bearer(request)
+        token = bearer or request.cookies.get(SESSION_COOKIE)
         if not token:
             raise Unauthorized("Sign in to continue.")
         with engine.connect() as conn:
@@ -161,7 +174,7 @@ def create_api(settings: Settings | None = None) -> FastAPI:
                                .where(sessions_t.c.token_hash == token_hash(token))).first()
         if not row or _aware(row.expires_at) < utcnow() or not row.active:
             raise Unauthorized("Your session has ended. Sign in again.")
-        if request.method not in ("GET", "HEAD", "OPTIONS"):
+        if not bearer and request.method not in ("GET", "HEAD", "OPTIONS"):
             sent = request.headers.get(CSRF_HEADER, "")
             if not sent or not hmac.compare_digest(token_hash(sent), row.csrf_hash):
                 raise services.Forbidden("Missing or invalid CSRF token.")
@@ -214,7 +227,7 @@ def create_api(settings: Settings | None = None) -> FastAPI:
     @api.post("/auth/logout")
     def logout(request: Request, actor: dict = Depends(current_actor)):
         with write_transaction(engine) as conn:
-            conn.execute(sessions_t.delete().where(sessions_t.c.token_hash == token_hash(request.cookies.get(SESSION_COOKIE, ""))))
+            conn.execute(sessions_t.delete().where(sessions_t.c.token_hash == token_hash(_session_token(request) or "")))
         response = JSONResponse({"ok": True})
         response.delete_cookie(SESSION_COOKIE, path="/")
         response.delete_cookie(CSRF_COOKIE, path="/")
@@ -359,6 +372,14 @@ def create_api(settings: Settings | None = None) -> FastAPI:
     def user_active(user_id: int, body: ActiveBody, actor: dict = Depends(current_actor)):
         with write_transaction(engine) as conn:
             return services.set_user_active(conn, actor, user_id, body.active)
+
+    @api.post("/sandbox/demo-request", status_code=201)
+    def sandbox_demo_request(actor: dict = Depends(current_actor)):
+        """Sandbox only: a fresh Atlas request logged by Lina, so the guided demo always has step 1 to do."""
+        if not settings.sandbox:
+            raise services.NotFound("Not available.")
+        with write_transaction(engine) as conn:
+            return seed_demo_request(conn)
 
     @api.post("/sandbox/reset")
     def sandbox_reset(actor: dict = Depends(current_actor)):

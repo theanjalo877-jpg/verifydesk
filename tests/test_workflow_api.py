@@ -203,3 +203,59 @@ def test_deactivated_user_loses_session(as_user):
     assert alex.get("/requests").status_code == 200
     assert priya.post(f"/admin/users/{alex.user['id']}/active", {"active": False}).status_code == 200
     assert alex.get("/requests").status_code == 401
+
+
+def _bearer_client(api, key):
+    """A browser that keeps no cookies (cross-site frame): only the returned token."""
+    from fastapi.testclient import TestClient
+    c = TestClient(api)
+    r = c.post("/auth/demo", json={"key": key})
+    token = r.json()["token"]
+    c.cookies.clear()
+    return c, {"Authorization": f"Bearer {token}"}
+
+
+def test_bearer_token_works_without_cookies(api):
+    c, h = _bearer_client(api, "sam")
+    assert c.get("/requests").status_code == 401          # no cookie, no header
+    assert c.get("/requests", headers=h).status_code == 200
+    d = c.get("/requests/VR-1002", headers=h).json()
+    # No CSRF header needed: a Bearer header is never attached by the browser on its own.
+    r = c.post("/requests/VR-1002/approve", headers=h, json={"note": "Reviewed callback evidence.", "version": d["version"], "attest": True})
+    assert r.status_code == 200, r.text
+
+
+def test_bearer_token_still_enforces_maker_checker(api):
+    c, h = _bearer_client(api, "alex")
+    d = c.get("/requests/VR-1002", headers=h).json()
+    r = c.post("/requests/VR-1002/approve", headers=h, json={"note": "Trying to approve.", "version": d["version"], "attest": True})
+    assert r.status_code == 403
+
+
+def test_bad_or_logged_out_bearer_token_refused(api):
+    c, h = _bearer_client(api, "sam")
+    assert c.get("/requests", headers={"Authorization": "Bearer not-a-token"}).status_code == 401
+    assert c.post("/auth/logout", headers=h).status_code == 200
+    assert c.get("/requests", headers=h).status_code == 401
+
+
+def test_sandbox_demo_request_is_reused_then_renewed(as_user):
+    alex = as_user("alex")
+    first = alex.post("/sandbox/demo-request").json()
+    again = alex.post("/sandbox/demo-request").json()
+    assert first["ref"] == again["ref"] == "VR-1003" and again["created"] is False
+    assert verify(alex, "VR-1003").status_code == 200
+    fresh = alex.post("/sandbox/demo-request")
+    assert fresh.status_code == 201 and fresh.json()["created"] is True
+    d = request_detail(alex, fresh.json()["ref"])
+    assert d["status"] == "Needs verification" and d["supplier"]["code"] == "SUP-002"
+    assert d["initiated_by"]["name"] == "Lina Haddad"
+    assert alex.get("/audit/verify").json()["valid"]
+
+
+def test_demo_request_not_available_in_production(tmp_path):
+    api = create_api(make_settings(tmp_path, mode="production", bootstrap_admin_email="admin@corp.ae",
+                                   bootstrap_admin_password="Str0ng-Passphrase!"))
+    c = Session(api)
+    r = c.c.post("/auth/login", json={"email": "admin@corp.ae", "password": "Str0ng-Passphrase!"})
+    assert c.c.post("/sandbox/demo-request", headers={"Authorization": "Bearer " + r.json()["token"]}).status_code == 404

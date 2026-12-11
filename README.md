@@ -62,11 +62,15 @@ Keep secrets in your host's secret manager, never in the repository.
 
 ## Live Sandbox Mode
 
-The default mode is meant for portfolio visitors. The rules, sessions and audit chain are real; the suppliers, people and IBANs are fictional, and the IBANs are synthetic numbers that pass the checksum. Sign in as a persona from the page:
+The default mode is meant for portfolio visitors. The rules, sessions and audit chain are real; the suppliers, people and IBANs are fictional, and the IBANs are synthetic numbers that pass the checksum.
 
-- **Lina** logs requests. **Alex** makes callbacks. **Sam** and **Noor** approve. **Priya** is the admin.
-- Try approving as Alex, or calling the API directly without the CSRF header: the server answers 403.
-- VR-1001 asks to pay Dune Logistics into Cedar's IBAN (duplicate); VR-1004 comes from the look-alike `cedar-0ffice.ae`.
+Click **Enter sandbox** (or any persona card) and you land straight in the verification inbox with an Atlas Fleet Parts request open. A session bar stays at the top with one-click role pills (Alex Morgan · Verifier, Sam Patel · Approver, Priya Raman · Admin, plus Lina and Noor under More) and a guided strip:
+
+1. Verify the UAE IBAN and record the callback as Alex.
+2. Switch to Sam Patel and approve.
+3. Export the PDF/JSON audit trail.
+
+Because visitors share one sandbox, the demo request is reused while it waits for a callback, and a fresh one (logged by Lina) is created when it has moved on. Things to try: approve as Alex, or call the API without credentials; the server refuses. VR-1001 asks to pay Dune Logistics into Cedar's IBAN (duplicate); VR-1004 comes from the look-alike `cedar-0ffice.ae`.
 
 Never enter real bank or personal details in the sandbox.
 
@@ -104,7 +108,7 @@ python -m pip install -r requirements-dev.txt
 python -m pytest
 ```
 
-70 tests cover IBAN, TRN and look-alike rules; maker-checker bypass attempts (403), including users promoted to checker after they logged or verified a request; CSRF; the kill-switch (423); stale versions (409); duplicate IBANs; payment holds; rollback; the append-only triggers and tamper detection; concurrent approvals (exactly one wins), concurrent intake and 200 parallel audit appends; exports; and snapshot encryption, retention and restore.
+75 tests cover IBAN, TRN and look-alike rules; maker-checker bypass attempts (403), including users promoted to checker after they logged or verified a request; CSRF; the kill-switch (423); stale versions (409); duplicate IBANs; payment holds; rollback; the append-only triggers and tamper detection; concurrent approvals (exactly one wins), concurrent intake and 200 parallel audit appends; exports; Bearer-token sessions and the sandbox demo request; and snapshot encryption, retention and restore.
 
 ## Architecture
 
@@ -113,7 +117,7 @@ app.py                 Streamlit entry: st.App serves streamlit_ui.py and mounts
 streamlit_ui.py        embeds verifydesk.html full width
 verifydesk.html        portal: executive guide plus the signed-in workspace (no external scripts)
 verifydesk/server.py   standalone FastAPI app: portal at /, API at /api, security headers
-verifydesk/api.py      routes, sessions (HttpOnly cookie + CSRF double submit), login throttle
+verifydesk/api.py      routes, sessions (Bearer token, or HttpOnly cookie + CSRF double submit), login throttle
 verifydesk/services.py every business rule, run inside one write transaction
 verifydesk/db.py       SQLAlchemy schema; SQLite (WAL, BEGIN IMMEDIATE) or PostgreSQL (advisory lock)
 verifydesk/audit.py    hash chain: event_hash = SHA-256(prev_hash + canonical JSON)
@@ -128,6 +132,7 @@ verifydesk/backup.py   encrypted snapshots
 VerifyDesk is a portfolio project, not a certified or audited product, and no customer deployment or measured fraud reduction is claimed.
 
 - No multi-factor authentication or SSO yet; add both before real use.
+- The portal keeps its session token in the tab's `sessionStorage` and sends it as a Bearer header, because when a host such as Streamlit Community Cloud serves the app inside a cross-site frame, browsers can withhold its cookies. Scripts on the page could read that token, so the portal escapes all server text and the standalone server sends a strict Content-Security-Policy. A deployment on its own domain can rely on the HttpOnly cookie alone.
 - The login throttle is per process. Use a shared store or the edge proxy when running several workers.
 - The audit chain is tamper-evident, not tamper-proof: a database superuser can still rewrite it, but the verifier and any earlier export or snapshot will show the break. Anchor chain heads externally for stronger guarantees.
 - The bank-code table is a reference list to confirm against the current CBUAE register; unknown codes produce a warning, not an error.

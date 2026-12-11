@@ -41,6 +41,29 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.15;margin:0}
 .top nav button:hover{background:#ffffff10;color:#fff}.top nav button.active{color:var(--mint2);background:#ffffff12}
 .who{display:flex;align-items:center;gap:10px;font-size:12.5px;white-space:nowrap}
 .who .chip{background:#ffffff14;border:1px solid #ffffff22;padding:6px 10px;border-radius:30px}
+.sessionbar{position:sticky;top:62px;z-index:35;background:#f8fbfb;border-bottom:1px solid var(--line);box-shadow:0 6px 18px #0d26300d;font-size:13px}
+.sb-row{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;padding-block:8px}
+.sb-steps{border-top:1px dashed var(--line);padding-block:8px}
+.sb-who{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.sb-who strong{font-size:14px}
+.sb-live{background:#103b39;color:var(--mint2);border-radius:6px;padding:2px 7px;font-size:10.5px;font-weight:800;letter-spacing:.1em}
+.sb-role{font-weight:700;letter-spacing:.06em;font-size:11.5px;color:#1d6e59}
+.sb-pills{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pill{border:1px solid #cddcde;background:#fff;border-radius:30px;padding:6px 12px;font-size:12.5px;font-weight:650;color:#24434b;transition:background .15s,border-color .15s}
+.pill em{font-style:normal;font-weight:600;color:var(--muted);margin-left:3px}
+.pill:hover{border-color:#2a9a85}.pill.on{background:#103b39;border-color:#103b39;color:#fff}.pill.on em{color:var(--mint2)}
+.sb-more{position:relative}.sb-more summary{list-style:none;cursor:pointer;border:1px dashed #cddcde;border-radius:30px;padding:6px 11px;font-size:12.5px;color:var(--muted)}
+.sb-more summary::-webkit-details-marker{display:none}
+.sb-more[open]{display:flex;gap:6px;align-items:center}.sb-more[open] summary{order:9}
+.steps{display:flex;align-items:center;gap:6px;margin:0;padding:0;list-style:none;flex-wrap:wrap}
+.steps li{display:flex;align-items:center;gap:8px;padding:5px 10px 5px 6px;border-radius:30px;color:#6b818b}
+.steps li b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid #cbdadf;background:#fff;font-size:11.5px;flex:none}
+.steps li small{display:block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;line-height:1.2}
+.steps li span{line-height:1.25}
+.steps li.now{background:var(--mint3);color:#123f37;font-weight:650;box-shadow:0 0 0 1px #9fd9c6}.steps li.now b{background:#2a9a85;border-color:#2a9a85;color:#fff}
+.steps li.done{color:#1d6e59}.steps li.done b{background:#d9f3e7;border-color:#a5dcc7;color:#167257}
+.steps li.arrow{padding:0;color:#a7babf}
+.sb-cta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.btn.sm{padding:8px 13px;font-size:13px}
 .modebar{background:#e1efe9;color:#2f5f55;font-size:12.5px;padding:8px 0;border-bottom:1px solid #cfe3db}
 .modebar .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .modebar b{background:#fff;border:1px solid #a9cfc1;border-radius:6px;padding:1px 7px;font-size:11px;letter-spacing:.08em}
@@ -151,7 +174,7 @@ textarea.in{min-height:96px;resize:vertical;line-height:1.6}
 .metric:hover{transform:translateY(-2px);border-color:#2a9a85}.metric[aria-pressed=true]{box-shadow:0 0 0 2px #2a9a85}
 .metric span{font-size:12.5px;color:var(--muted)}.metric strong{display:block;font-size:30px;font-weight:700;letter-spacing:-.03em}
 .work{display:grid;grid-template-columns:minmax(280px,.8fr) minmax(0,1.6fr);gap:18px;align-items:start}
-.work>.panel:first-child{position:sticky;top:78px;max-height:calc(100vh - 96px);overflow:auto}
+.work>.panel:first-child{position:sticky;top:190px;max-height:calc(100vh - 206px);overflow:auto}
 .panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .panel-h{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line)}
 .panel-h h3{font-size:15px}
@@ -227,6 +250,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
  .hero{height:200vh}.hero-chapters{display:none}.hero-copy{top:50%}
  .before-after{font-size:12.5px}.before-after th,.before-after td{padding:10px}
  .detail{padding:18px}.track span{font-size:11px}
+ .sessionbar{position:static}.steps li.arrow{display:none}.steps{gap:4px}.sb-cta{width:100%}.sb-cta .btn{width:100%}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.hero{height:auto}.hero-stage{position:relative}}
 </style>
@@ -238,6 +262,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="who" id="who"></div>
 </div></header>
 <div class="modebar" id="modebar" hidden><div class="wrap" id="modetext"></div></div>
+<div class="sessionbar" id="sessionbar" hidden></div>
 <main id="main"><div class="offline"><h2>Loading VerifyDesk…</h2><p class="muted">Connecting to the verification service.</p></div></main>
 <footer><div class="wrap"><span><strong style="color:#e5f2f4">VerifyDesk</strong> · An Anjalo Theophine Wilson project · Supplier bank-change control</span><span>v3.0 · Maker-checker · Hash-chained audit · UAE IBAN &amp; TRN rules</span></div></footer>
 <dialog id="dlg"><div class="dlg" id="dlgbody"></div></dialog>
@@ -249,16 +274,22 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-const state = {config: null, user: null, view: "overview", requests: [], selected: null, filter: null, suppliers: [], metrics: null, flowStep: 0, scenario: 0};
+const store = {get(k) { try { return sessionStorage.getItem(k); } catch { return null; } }, set(k, v) { try { v == null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch {} }};
+const state = {config: null, user: null, view: "overview", requests: [], selected: null, filter: null, suppliers: [], metrics: null, flowStep: 0, scenario: 0,
+  token: store.get("vd_token"), demoRef: store.get("vd_demo_ref"), exported: store.get("vd_demo_exported"), demo: null, busy: false};
+function setToken(t) { state.token = t || null; store.set("vd_token", t || null); }
+function setDemoRef(ref) { state.demoRef = ref || null; store.set("vd_demo_ref", ref || null); state.exported = null; store.set("vd_demo_exported", null); }
 
 function csrf() { return (document.cookie.match(/(?:^|;\s*)vd_csrf=([^;]+)/) || [])[1] || state.csrf || ""; }
 async function api(path, opts = {}) {
   const init = {method: opts.method || "GET", credentials: "same-origin", headers: {"Accept": "application/json"}};
   if (opts.body !== undefined) { init.headers["Content-Type"] = "application/json"; init.body = JSON.stringify(opts.body); }
   if (init.method !== "GET") init.headers["X-CSRF-Token"] = csrf();
+  // Bearer token: works even where the host frames the app cross-site and withholds cookies.
+  if (state.token) init.headers["Authorization"] = "Bearer " + state.token;
   const res = await fetch(API + path, init);
   if (opts.raw) { if (!res.ok) throw await errorOf(res); return res; }
-  if (res.status === 401 && state.user && !opts.quiet) { state.user = null; toast("Your session ended. Please sign in again."); go("signin"); }
+  if (res.status === 401 && state.user && !opts.quiet) { state.user = null; setToken(null); toast("Your session ended. Please sign in again."); go("signin"); }
   if (!res.ok) throw await errorOf(res);
   return res.status === 204 ? null : res.json();
 }
@@ -283,20 +314,28 @@ function renderChrome() {
   const items = state.user ? [...APP_NAV.filter(([v]) => v !== "admin" || state.user.role === "admin"), ["overview","Guide"]] : PUBLIC_NAV;
   $("#nav").innerHTML = items.map(([v, l]) => `<button data-go="${v}" class="${state.view === v ? "active" : ""}">${l}</button>`).join("");
   $("#who").innerHTML = state.user
-    ? `<span class="chip">${esc(state.user.name)} · ${esc(roleName(state.user.role))}</span><button class="btn ghost" style="padding:7px 12px" id="signout">${state.config?.sandbox ? "Switch persona" : "Sign out"}</button>`
-    : `<button class="btn primary" style="padding:9px 14px" data-go="signin">${state.config?.sandbox ? "Enter sandbox" : "Sign in"}</button>`;
+    ? `<button class="btn ghost" style="padding:7px 12px" id="signout">Sign out</button>`
+    : state.config?.sandbox ? `<button class="btn primary" style="padding:9px 14px" data-enter="alex">Enter sandbox</button>`
+    : `<button class="btn primary" style="padding:9px 14px" data-go="signin">Sign in</button>`;
   const bar = $("#modebar"), frozen = state.metrics?.frozen;
-  bar.hidden = false;
+  bar.hidden = !!(state.user && state.config?.sandbox && !frozen);
+  renderSessionBar();
   bar.className = "modebar" + (frozen ? " frozen" : state.config?.sandbox ? "" : " prod");
   $("#modetext").innerHTML = frozen
     ? `<b>KILL-SWITCH ACTIVE</b> All pending IBAN changes are frozen. Approvals and callbacks are blocked until an admin lifts the freeze.`
     : state.config?.sandbox
-    ? `<b>LIVE SANDBOX MODE</b> Real server-side rules and audit chain; fictional suppliers and synthetic IBANs. Never enter real bank details. <a href="#" data-go="signin">Try a persona →</a>`
+    ? `<b>LIVE SANDBOX MODE</b> Real server-side rules and audit chain; fictional suppliers and synthetic IBANs. Never enter real bank details. <a href="#" data-enter="alex">Enter the workspace →</a>`
     : `<b>PRODUCTION</b> Signed-in, role-controlled workspace. Every action is recorded in the audit chain.`;
   $("#signout")?.addEventListener("click", signOut);
 }
 function roleName(r) { return {admin:"Admin", maker:"Maker / Verifier", checker:"Checker / Approver"}[r] || r; }
 document.addEventListener("click", e => {
+  const enter = e.target.closest("[data-enter]");
+  if (enter) { e.preventDefault(); enterSandbox(enter.dataset.enter); return; }
+  const sw = e.target.closest("[data-switch]");
+  if (sw) { e.preventDefault(); switchPersona(sw.dataset.switch); return; }
+  const step = e.target.closest("[data-step]");
+  if (step) { e.preventDefault(); stepAction(step.dataset.step); return; }
   const t = e.target.closest("[data-go]"); if (!t) return;
   e.preventDefault(); go(t.dataset.go);
 });
@@ -309,7 +348,11 @@ async function go(view) {
 }
 async function render() {
   stopParallax();
-  if (state.user) { try { state.metrics = await api("metrics"); } catch {} }
+  state.demo = null;
+  if (state.user) {
+    try { state.metrics = await api("metrics"); } catch {}
+    if (state.config?.sandbox && state.demoRef) { try { state.demo = await api("requests/" + encodeURIComponent(state.demoRef), {quiet: true}); } catch { state.demo = null; } }
+  }
   renderChrome();
   const v = state.view;
   if (v === "overview") return renderOverview();
@@ -358,7 +401,7 @@ function renderOverview() {
       <h1 aria-label="VerifyDesk"><span class="word-v" aria-hidden="true"><svg viewBox="0 0 64 73"><path id="vpath" d="M1 1 L13 1 L32 57 L51 1 L63 1 L39 72 L25 72 Z"/></svg></span><span aria-hidden="true">erifyDesk</span></h1>
       <p class="credit">An Anjalo Theophine Wilson project</p>
       <p class="lede">No supplier IBAN changes until an independent callback and a second person say so.</p>
-      <div class="ctas"><button class="btn primary" data-go="${state.user ? "inbox" : "signin"}">${state.user ? "Open the inbox" : sandbox ? "Try the live sandbox" : "Sign in"}</button><button class="btn dark" data-go="flow">See how it works</button></div>
+      <div class="ctas">${state.user ? `<button class="btn primary" data-go="inbox">Open the inbox</button>` : sandbox ? `<button class="btn primary" data-enter="alex">Try the live sandbox</button>` : `<button class="btn primary" data-go="signin">Sign in</button>`}<button class="btn dark" data-go="flow">See how it works</button></div>
     </div>
     <div class="hero-chapters" aria-hidden="true">
       <div class="chapter"><strong>The loophole</strong><span>One convincing e-mail can redirect a whole invoice run.</span></div>
@@ -473,7 +516,7 @@ function renderOverview() {
     <h2 class="reveal">${state.user ? `You are signed in as ${esc(state.user.name)}.` : sandbox ? "Try it as any role." : "Sign in to your workspace."}</h2>
     ${state.user ? `<button class="btn primary" data-go="inbox">Open the inbox</button>` : `
     <div class="signin">
-      ${sandbox ? `<div><p class="muted" style="margin-top:0">Each persona gets a real server session. Try to approve a request you verified yourself — the server answers <strong>403</strong>.</p><div class="personas" id="personas"></div></div>` : `<div><p class="muted">Accounts are issued by your administrator. Contact them if you need access.</p></div>`}
+      ${sandbox ? `<div><p class="muted" style="margin-top:0">Click a persona to open the live verification inbox straight away. The guided demo starts with Alex: verify the IBAN and record the callback, switch to Sam to approve, then export the audit trail.</p><div class="personas" id="personas"></div></div>` : `<div><p class="muted">Accounts are issued by your administrator. Contact them if you need access.</p></div>`}
       <form class="card login" id="login-form"><h3>${sandbox ? "Or sign in with a password" : "Sign in"}</h3>
         <label for="email">Work e-mail</label><input class="in" id="email" type="email" autocomplete="username" required maxlength="254">
         <label for="password">Password</label><input class="in" id="password" type="password" autocomplete="current-password" required maxlength="200">
@@ -489,8 +532,7 @@ function renderOverview() {
   $$("#scen button").forEach(b => b.onclick = () => { state.scenario = +b.dataset.s; $$("#scen button").forEach(x => x.classList.toggle("on", x === b)); playbook(); });
   playbook();
   ["setup", "amc", "years"].forEach(id => $("#" + id).addEventListener("input", calc)); calc();
-  if ($("#personas")) $("#personas").innerHTML = (state.config.demo_users || []).map(u => `<button class="persona" data-key="${esc(u.key)}"><strong>${esc(u.name)}</strong><span>${personaHint(u.key)}</span><br><em class="${esc(u.role)}">${esc(roleName(u.role))}</em></button>`).join("");
-  $$(".persona").forEach(b => b.onclick = () => demoLogin(b.dataset.key));
+  if ($("#personas")) $("#personas").innerHTML = (state.config.demo_users || []).map(u => `<button class="persona" data-key="${esc(u.key)}" data-enter="${esc(u.key)}"><strong>${esc(u.name)}</strong><span>${personaHint(u.key)}</span><br><em class="${esc(u.role)}">${esc(roleName(u.role))}</em></button>`).join("");
   $("#login-form")?.addEventListener("submit", passwordLogin);
   observeReveals(); startParallax(); animateV();
 }
@@ -591,17 +633,98 @@ function animateV() {
 
 /* ---------- auth ---------- */
 async function demoLogin(key) {
-  try { const r = await api("auth/demo", {method: "POST", body: {key}}); state.csrf = r.csrf; state.user = r.user; toast(`Signed in as ${r.user.name} (${roleName(r.user.role)}).`); go(r.user.role === "admin" ? "admin" : "inbox"); }
-  catch (e) { toast(e.message); }
+  const r = await api("auth/demo", {method: "POST", body: {key}});
+  setToken(r.token); state.csrf = r.csrf; state.user = r.user;
+  return r.user;
+}
+async function ensureDemoRequest(force) {
+  if (!force && state.demoRef) {
+    try { const d = await api("requests/" + encodeURIComponent(state.demoRef), {quiet: true}); if (d.status !== "Rejected" && !(d.status === "Approved" && state.exported)) return state.demoRef; } catch {}
+  }
+  const r = await api("sandbox/demo-request", {method: "POST"});
+  setDemoRef(r.ref); return r.ref;
+}
+async function enterSandbox(key = "alex") {
+  if (state.busy) return; state.busy = true;
+  try {
+    if (state.token) { try { await api("auth/logout", {method: "POST", quiet: true}); } catch {} }
+    const user = await demoLogin(key);
+    await ensureDemoRequest(false);
+    state.selected = state.demoRef; state.filter = null;
+    toast(`Signed in as ${user.name} (${roleName(user.role)}). ${state.demoRef} is open.`);
+    await go("inbox");
+  } catch (e) { toast("Could not open the sandbox: " + e.message); }
+  finally { state.busy = false; }
+}
+async function switchPersona(key) {
+  if (state.busy) return; state.busy = true;
+  try {
+    try { await api("auth/logout", {method: "POST", quiet: true}); } catch {}
+    const user = await demoLogin(key);
+    if (state.view === "admin" && user.role !== "admin") state.view = "inbox";
+    if (state.view === "overview") state.view = "inbox";
+    toast(`Now signed in as ${user.name} · ${roleName(user.role)}.`);
+    await render();
+  } catch (e) { toast("Could not switch persona: " + e.message); }
+  finally { state.busy = false; }
 }
 async function passwordLogin(e) {
   e.preventDefault(); $("#login-err").textContent = "";
-  try { const r = await api("auth/login", {method: "POST", body: {email: $("#email").value, password: $("#password").value}}); state.csrf = r.csrf; state.user = r.user; go("inbox"); }
+  try { const r = await api("auth/login", {method: "POST", body: {email: $("#email").value, password: $("#password").value}}); setToken(r.token); state.csrf = r.csrf; state.user = r.user; go("inbox"); }
   catch (err) { $("#login-err").textContent = err.message; }
 }
 async function signOut() {
   try { await api("auth/logout", {method: "POST", quiet: true}); } catch {}
-  state.user = null; state.selected = null; go(state.config?.sandbox ? "signin" : "overview");
+  state.user = null; state.selected = null; setToken(null); go("overview");
+}
+
+/* ---------- session bar + guided demo ---------- */
+const PILLS = [["alex", "Alex Morgan", "Verifier"], ["sam", "Sam Patel", "Approver"], ["priya", "Priya Raman", "Admin"]];
+const MORE = [["lina", "Lina Haddad", "Intake"], ["noor", "Noor Al Mansoori", "Approver"]];
+function demoStep() {
+  const d = state.demo; if (!d) return null;
+  if (d.status === "Needs verification") return 1;
+  if (d.status === "Awaiting approval") return 2;
+  if (d.status === "Approved") return state.exported ? 4 : 3;
+  return 0; // Rejected or Frozen
+}
+function renderSessionBar() {
+  const el = $("#sessionbar");
+  if (!state.user) { el.hidden = true; el.innerHTML = ""; return; }
+  el.hidden = false;
+  const u = state.user, sandbox = state.config?.sandbox, me = PILLS.concat(MORE).find(p => p[1] === u.name)?.[0];
+  const who = `<div class="sb-who"><span class="sb-live">${sandbox ? "LIVE SANDBOX" : "SIGNED IN"}</span>Signed in as: <strong>${esc(u.name)}</strong> · <span class="sb-role">${esc(roleName(u.role).toUpperCase())}</span></div>`;
+  if (!sandbox) { el.innerHTML = `<div class="wrap sb-row">${who}</div>`; return; }
+  const pill = ([k, n, r]) => `<button class="pill ${k === me ? "on" : ""}" data-switch="${k}" ${k === me ? 'aria-current="true"' : ""}>${esc(n)} <em>${r}</em></button>`;
+  const pills = `<div class="sb-pills" role="group" aria-label="Switch role">${PILLS.map(pill).join("")}<details class="sb-more"><summary>More</summary>${MORE.map(pill).join("")}</details></div>`;
+  const step = demoStep(), ref = esc(state.demoRef || "");
+  const steps = [["Step 1", "Verify UAE IBAN & record callback as Alex"], ["Step 2", "Switch to Sam Patel to approve"], ["Step 3", "Export PDF/JSON audit trail"]];
+  let cta = "", note = "";
+  if (state.metrics?.frozen) {
+    note = "The incident kill-switch is on, so the demo is paused.";
+    cta = u.role === "admin" ? `<button class="btn primary sm" data-go="admin">Lift the freeze in Admin →</button>` : `<button class="btn primary sm" data-switch="priya">Switch to Priya Raman to lift it →</button>`;
+  } else if (step === 1) cta = u.role === "maker" && me !== "lina" ? `<button class="btn primary sm" data-step="open">Open ${ref} and record the callback ↓</button>` : `<button class="btn primary sm" data-switch="alex">Switch to Alex Morgan →</button>`;
+  else if (step === 2) cta = u.role === "checker" ? `<button class="btn primary sm" data-step="open">Open ${ref} and approve ↓</button>` : `<button class="btn primary sm" data-switch="sam">Switch to Sam Patel →</button>`;
+  else if (step === 3) cta = `<button class="btn primary sm" data-step="audit">Open the audit chain &amp; export →</button>`;
+  else if (step === 4) { cta = `<button class="btn ghost sm" data-step="again">Run the demo again ↺</button>`; note = "Done: one change, three people, one exported hash-chained trail."; }
+  else if (step === 0) { cta = `<button class="btn ghost sm" data-step="again">Start a fresh demo request ↺</button>`; note = `${ref} is ${esc(state.demo?.status || "unavailable").toLowerCase()}.`; }
+  else cta = `<button class="btn ghost sm" data-step="again">Start the guided demo</button>`;
+  const strip = `<ol class="steps" aria-label="Guided demo">${steps.map(([k, t], i) => {
+      const n = i + 1, cls = step > n || step === 4 ? "done" : step === n ? "now" : "";
+      return `<li class="${cls}" ${step === n ? 'aria-current="step"' : ""}><b>${cls === "done" ? "✓" : n}</b><span><small>${k} of 3${n === 1 && ref ? " · " + ref : ""}</small>${esc(t)}</span></li>`;
+    }).join('<li class="arrow" aria-hidden="true">→</li>')}</ol>`;
+  el.innerHTML = `<div class="wrap sb-row">${who}${pills}</div><div class="wrap sb-row sb-steps">${strip}<div class="sb-cta">${note ? `<span class="muted">${note}</span>` : ""}${cta}</div></div>`;
+}
+async function stepAction(kind) {
+  if (kind === "audit") return go("audit");
+  if (kind === "again") {
+    try { setDemoRef(null); await ensureDemoRequest(true); state.selected = state.demoRef; state.filter = null; } catch (e) { return toast(e.message); }
+    if (state.user?.name !== "Alex Morgan") { await switchPersona("alex"); }
+    return go("inbox");
+  }
+  state.selected = state.demoRef; state.filter = null;
+  if (state.view !== "inbox") await go("inbox"); else await renderInbox();
+  $(".act")?.scrollIntoView({behavior: reduced.matches ? "auto" : "smooth", block: "center"});
 }
 
 /* ---------- inbox ---------- */
@@ -731,7 +854,8 @@ async function renderAudit() {
 }
 function chainBanner(c) { return c.valid ? `<div class="chain-ok good"><strong>✓ Chain intact</strong> ${c.events} events verified · head <span class="mono">${esc((c.head || "").slice(0, 32))}…</span></div>` : `<div class="chain-ok bad"><strong>✕ Chain broken at event ${c.broken_at}</strong> ${esc(c.reason)}</div>`; }
 async function download(path, name) {
-  try { const res = await api(path, {raw: true}); const blob = await res.blob(); const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000); toast("Export ready. The export itself was recorded in the chain."); }
+  try { const res = await api(path, {raw: true}); const blob = await res.blob(); const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000); toast("Export ready. The export itself was recorded in the chain.");
+    if (state.demo?.status === "Approved") { state.exported = "1"; store.set("vd_demo_exported", "1"); renderSessionBar(); } }
   catch (e) { toast(e.message); }
 }
 
@@ -754,7 +878,7 @@ async function renderAdmin() {
       <div><button class="btn dark">Add user</button></div><p class="err" id="nu-err" role="alert"></p></form></section>
   </div></div>`;
   $("#kill").onclick = () => askNote(m.frozen ? "Lift the freeze" : "Freeze all pending IBAN changes", "Incident note (recorded in the audit chain)", async note => { const r = await api(m.frozen ? "admin/unfreeze" : "admin/freeze", {method: "POST", body: {note}}); toast(m.frozen ? `Freeze lifted; ${r.restored.length} requests restored.` : `Kill-switch active; ${r.frozen.length} requests frozen.`); render(); });
-  $("#reset")?.addEventListener("click", async () => { if (!confirm("Reset all sandbox data? Everyone is signed out.")) return; await api("sandbox/reset", {method: "POST"}); state.user = null; toast("Sandbox restored."); go("signin"); });
+  $("#reset")?.addEventListener("click", async () => { if (!confirm("Reset all sandbox data? Everyone is signed out.")) return; await api("sandbox/reset", {method: "POST"}); state.user = null; setToken(null); setDemoRef(null); toast("Sandbox restored."); go("overview"); });
   $$("[data-user]").forEach(b => b.onclick = async () => { try { await api(`admin/users/${b.dataset.user}/active`, {method: "POST", body: {active: b.dataset.active === "1"}}); render(); } catch (e) { toast(e.message); } });
   $("#nu").onsubmit = async e => { e.preventDefault(); try { await api("admin/users", {method: "POST", body: {name: $("#nu-name").value, email: $("#nu-email").value, role: $("#nu-role").value, password: $("#nu-pass").value}}); toast("User added."); render(); } catch (err) { $("#nu-err").textContent = err.message; } };
 }
@@ -763,7 +887,7 @@ async function renderAdmin() {
 async function boot() {
   try { state.config = await api("config"); }
   catch { $("#main").innerHTML = `<div class="offline"><div class="eyebrow">Service unavailable</div><h2>The verification service could not be reached.</h2><p class="muted">VerifyDesk enforces every rule on its server, so the workspace does not run without it. Refresh in a moment; if it persists, the administrator should check the <span class="mono">/api/health</span> endpoint.</p><button class="btn dark" onclick="location.reload()">Retry</button></div>`; return; }
-  try { const me = await api("auth/me", {quiet: true}); state.user = me.user; } catch {}
+  try { const me = await api("auth/me", {quiet: true}); state.user = me.user; } catch { setToken(null); }
   state.view = state.user ? "inbox" : "overview";
   render();
 }
