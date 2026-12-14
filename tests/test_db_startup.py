@@ -41,3 +41,10 @@ def test_sandbox_fallback(tmp_path, monkeypatch, caplog):
 def test_production_connection_failure_is_fatal(tmp_path):
     with pytest.raises(OperationalError):
         create_api(make_settings(tmp_path, mode="production", database_url=UNREACHABLE))
+
+
+@pytest.mark.parametrize("password", ["p@ss:/?#%", "p%40ss%3A%2F%3F%23%25"])
+def test_password_round_trip(password):
+    engine = make_engine(f"postgresql://user:{password}@pool.example:6543/postgres")
+    assert engine.url.password == "p@ss:/?#%"
+    assert engine.url.host == "pool.example"

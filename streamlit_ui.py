@@ -7,7 +7,11 @@ server, never in this page or the browser.
 from base64 import b64encode
 from pathlib import Path
 
+import logging
 import streamlit as st
+from streamlit.components.v1 import declare_component
+from verifydesk.bridge import dispatch
+from verifydesk.runtime import backend
 
 TITLE = "VerifyDesk supplier change verification portal"
 
@@ -17,8 +21,8 @@ st.html(f"""
 .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] {{ background: #f1f5f5 !important; color: #172c36 !important; }}
 [data-testid="stMainBlockContainer"] {{ max-width: 100% !important; padding: 0 !important; }}
 [data-testid="stVerticalBlock"] {{ gap: 0 !important; }}
-[data-testid="stElementContainer"]:has(iframe[title="{TITLE}"]), [data-testid="stIframe"] {{ height: 100dvh !important; min-height: 480px; }}
-iframe[title="{TITLE}"] {{ display: block; width: 100% !important; height: 100dvh !important; min-height: 480px; border: 0 !important; }}
+[data-testid="stElementContainer"]:has(iframe[title$=".verifydesk_portal"]), [data-testid="stIframe"] {{ height: 100dvh !important; min-height: 480px; }}
+iframe[title$=".verifydesk_portal"] {{ display: block; width: 100% !important; height: 100dvh !important; min-height: 480px; border: 0 !important; }}
 [data-testid="stHeader"] {{ display: none !important; }}
 </style>
 """)
@@ -27,4 +31,25 @@ assets = Path(__file__).parent
 photo = b64encode((assets / "review-desk.webp").read_bytes()).decode("ascii")
 page = (assets / "verifydesk.html").read_text(encoding="utf-8")
 page = page.replace("url('review-desk.webp')", f"url('data:image/webp;base64,{photo}')", 1)
-st.iframe(page, height=1100, alt=TITLE)
+
+api = backend()
+bridge = assets / "bridge"
+client = (bridge / "client.js").read_text(encoding="utf-8")
+page = page.replace("<head>", f"<head><script>{client}</script>", 1)
+portal = declare_component("verifydesk_portal", path=str(bridge))
+
+
+def respond():
+    message = st.session_state["portal"]
+    if message.get("init"):
+        st.session_state.pop("reply", None)
+        return
+    try:
+        result = dispatch(api, st.session_state, message["payload"])
+    except Exception as exc:
+        logging.error("Workspace action failed (%s)", type(exc).__name__)
+        result = dict(status=503, mime="text/plain", content="")
+    st.session_state["reply"] = dict(id=message["id"], **result)
+
+
+portal(key="portal", page=None if st.session_state.get("reply") else page, reply=st.session_state.get("reply"), on_change=respond)

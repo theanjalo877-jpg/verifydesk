@@ -9,15 +9,7 @@ For a standalone web deployment without Streamlit, use:
 """
 import streamlit as st
 from starlette.routing import Mount
-from streamlit.errors import StreamlitSecretNotFoundError
 
-from verifydesk.api import create_api
-from verifydesk.config import load_settings
+from verifydesk.runtime import backend
 
-# Read secrets before building the ASGI routes, before the first UI session.
-try:
-    database_url = st.secrets.get("DATABASE_URL")
-except StreamlitSecretNotFoundError:
-    database_url = None
-
-app = st.App("streamlit_ui.py", routes=[Mount("/api", app=create_api(load_settings(database_url)))])
+app = st.App("streamlit_ui.py", routes=[Mount("/api", app=backend())])

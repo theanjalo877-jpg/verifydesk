@@ -32,7 +32,7 @@ Python 3.12.
 python -m pip install -r requirements.txt
 ```
 
-**Streamlit** (one process serves the page and the API at `/api`):
+**Streamlit** (one process, Python session bridge for the portal, separate API at `/api`):
 
 ```bash
 streamlit run app.py
@@ -60,7 +60,7 @@ The SQLite database is created at `data/verifydesk.db`. On Streamlit Community C
 
 Keep secrets in your host's secret manager, never in the repository.
 
-Set `DATABASE_URL` at the top level of Streamlit Secrets or in the environment. Remote PostgreSQL connections default to `sslmode=require`. The Supabase transaction pooler on port 6543 is supported. Use separate sandbox and production databases. Startup creates tables and seeds an empty sandbox. If PostgreSQL initialisation fails in sandbox mode, check the server logs and `/api/health` for the active database. The local `data/sandbox-fallback.db` is temporary on Cloud and never synchronises to Supabase. Restart after correcting the connection. Production fails closed.
+Set `DATABASE_URL` at the top level of Streamlit Secrets or in the environment. Remote PostgreSQL connections default to `sslmode=require`. The Supabase transaction pooler on port 6543 is supported. Use separate sandbox and production databases. Startup creates tables and seeds an empty sandbox. If PostgreSQL initialisation fails in sandbox mode, check the server logs and `/api/health` for the active database. The local `data/verifydesk_local.db` is temporary on Cloud and never synchronises to Supabase. Restart after correcting the connection. Production fails closed.
 
 ## Live Sandbox Mode
 
@@ -110,7 +110,7 @@ python -m pip install -r requirements-dev.txt
 python -m pytest
 ```
 
-75 tests cover IBAN, TRN and look-alike rules; maker-checker bypass attempts (403), including users promoted to checker after they logged or verified a request; CSRF; the kill-switch (423); stale versions (409); duplicate IBANs; payment holds; rollback; the append-only triggers and tamper detection; concurrent approvals (exactly one wins), concurrent intake and 200 parallel audit appends; exports; Bearer-token sessions and the sandbox demo request; and snapshot encryption, retention and restore.
+Tests cover IBAN, TRN and look-alike rules; maker-checker bypass attempts (403), including users promoted to checker after they logged or verified a request; CSRF; the kill-switch (423); stale versions (409); duplicate IBANs; payment holds; rollback; the append-only triggers and tamper detection; concurrent approvals (exactly one wins), concurrent intake and 200 parallel audit appends; exports; Bearer-token sessions and the sandbox demo request; and snapshot encryption, retention and restore.
 
 ## Architecture
 
@@ -142,3 +142,5 @@ VerifyDesk is a portfolio project, not a certified or audited product, and no cu
 - No bank, payment, telephone or e-mail integration: callbacks are made by people and recorded here.
 - PostgreSQL support (advisory lock, append-only trigger) is implemented but has not yet been run against a live PostgreSQL or Supabase server; the test suite uses SQLite.
 - No independent penetration test has been carried out.
+
+The Streamlit component passes workspace actions into Python. The server keeps the bearer token in the individual Streamlit session and invokes FastAPI in process. The standalone site retains its HTTP API. To exercise the browser workflow, install Playwright and Chromium, start a fresh sandbox, and run `python tests/browser_sandbox.py http://127.0.0.1:8501`. This test approves a fictional request and must only run on disposable data.

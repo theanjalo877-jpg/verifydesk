@@ -107,14 +107,25 @@ def initialise(engine, settings: Settings) -> None:
                                               "role": "admin", "password": settings.bootstrap_admin_password})
 
 
+def storage_name(engine):
+    if engine.dialect.name == "sqlite":
+        return "Local Fallback"
+    host = engine.url.host or ""
+    return "Supabase PostgreSQL" if host.endswith((".supabase.co", ".supabase.com")) else "PostgreSQL"
+
+
 def init_db(settings: Settings):
     """Bind the API to one initialised database for its entire lifetime."""
     engine = None
     try:
         engine = make_engine(settings.database_url)
         initialise(engine, settings)
+        if engine.dialect.name == "postgresql":
+            logger = logging.getLogger(__name__)
+            logger.setLevel(logging.INFO)
+            logger.info("Connected to %s", storage_name(engine))
         return engine, settings
-    except (SQLAlchemyError, ImportError, ValueError) as exc:
+    except (SQLAlchemyError, ImportError, ValueError, OverflowError) as exc:
         if engine is not None:
             engine.dispose()
         if not settings.database_url.startswith(("postgres:", "postgresql:", "postgresql+")):
@@ -136,7 +147,7 @@ def init_db(settings: Settings):
     logging.getLogger(__name__).warning("Using local SQLite sandbox until restart")
     directory = ROOT / "data"
     directory.mkdir(exist_ok=True)
-    settings = replace(settings, database_url=f"sqlite:///{directory / 'sandbox-fallback.db'}")
+    settings = replace(settings, database_url=f"sqlite:///{directory / 'verifydesk_local.db'}")
     engine = make_engine(settings.database_url)
     initialise(engine, settings)
     return engine, settings
@@ -226,7 +237,7 @@ def create_api(settings: Settings | None = None) -> FastAPI:
 
     @api.get("/config")
     def config():
-        return {"mode": settings.mode, "sandbox": settings.sandbox, "ai_triage": settings.ai_triage,
+        return {"storage": storage_name(engine), "mode": settings.mode, "sandbox": settings.sandbox, "ai_triage": settings.ai_triage,
                 "require_independent_verifier": settings.require_independent_verifier,
                 "demo_users": [{"key": k, "name": n, "role": r} for k, n, r, _ in DEMO_USERS] if settings.sandbox else []}
 

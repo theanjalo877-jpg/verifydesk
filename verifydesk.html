@@ -258,6 +258,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <body>
 <header class="top"><div class="wrap">
   <button class="brand" data-go="overview" aria-label="VerifyDesk home"><b aria-hidden="true">V</b>VerifyDesk<span>.</span></button>
+  <small id="storage" style="color:#9eebd5;background:#153b47;padding:2px 8px;border-radius:16px;font-size:11px"></small>
   <nav id="nav" aria-label="Main"></nav>
   <div class="who" id="who"></div>
 </div></header>
@@ -284,10 +285,17 @@ function csrf() { return (document.cookie.match(/(?:^|;\s*)vd_csrf=([^;]+)/) || 
 async function api(path, opts = {}) {
   const init = {method: opts.method || "GET", credentials: "same-origin", headers: {"Accept": "application/json"}};
   if (opts.body !== undefined) { init.headers["Content-Type"] = "application/json"; init.body = JSON.stringify(opts.body); }
-  if (init.method !== "GET") init.headers["X-CSRF-Token"] = csrf();
+  if (!window.workspaceCall && init.method !== "GET") init.headers["X-CSRF-Token"] = csrf();
   // Bearer token: works even where the host frames the app cross-site and withholds cookies.
   if (state.token) init.headers["Authorization"] = "Bearer " + state.token;
-  const res = await fetch(API + path, init);
+  let res;
+  if (window.workspaceCall) {
+    const r = await window.workspaceCall({method:init.method, path, body:opts.body});
+    res = new Response(r.status===204 ? null : Uint8Array.from(atob(r.content), c=>c.charCodeAt(0)),
+                       {status:r.status,headers:{"Content-Type":r.mime || "application/json"}});
+  } else {
+    res = await fetch(API + path, init);
+  }
   if (opts.raw) { if (!res.ok) throw await errorOf(res); return res; }
   if (res.status === 401 && state.user && !opts.quiet) { state.user = null; setToken(null); toast("Your session ended. Please sign in again."); go("signin"); }
   if (!res.ok) throw await errorOf(res);
@@ -311,6 +319,7 @@ const aed = n => "AED " + Math.round(n).toLocaleString("en-GB");
 const PUBLIC_NAV = [["overview","Overview"],["flow","How it works"],["implement","Implementation"],["pricing","Pricing"],["failsafe","Fail-safe"]];
 const APP_NAV = [["inbox","Inbox"],["suppliers","Supplier master"],["audit","Audit chain"],["admin","Admin"]];
 function renderChrome() {
+  $("#storage").textContent = "DB: " + state.config.storage;
   const items = state.user ? [...APP_NAV.filter(([v]) => v !== "admin" || state.user.role === "admin"), ["overview","Guide"]] : PUBLIC_NAV;
   $("#nav").innerHTML = items.map(([v, l]) => `<button data-go="${v}" class="${state.view === v ? "active" : ""}">${l}</button>`).join("");
   $("#who").innerHTML = state.user
@@ -647,7 +656,7 @@ async function ensureDemoRequest(force) {
 async function enterSandbox(key = "alex") {
   if (state.busy) return; state.busy = true;
   try {
-    if (state.token) { try { await api("auth/logout", {method: "POST", quiet: true}); } catch {} }
+    if (state.user || state.token) { try { await api("auth/logout", {method: "POST", quiet: true}); } catch {} }
     const user = await demoLogin(key);
     await ensureDemoRequest(false);
     state.selected = state.demoRef; state.filter = null;

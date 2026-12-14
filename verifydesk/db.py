@@ -1,6 +1,8 @@
 """Relational schema and transaction helpers (SQLite locally, PostgreSQL in production)."""
 from __future__ import annotations
 
+from urllib.parse import quote
+import re
 from contextlib import contextmanager
 from datetime import datetime, timezone
 
@@ -12,6 +14,18 @@ from sqlalchemy.engine import Connection, Engine, make_url
 from sqlalchemy.pool import StaticPool
 
 metadata = MetaData()
+
+
+@event.listens_for(metadata, "after_create")
+def protect_new_tables(metadata, connection, tables, **kwargs):
+    # Supabase can expose public-schema tables via its Data API. Only the
+    # server-side table owner should have access by default.
+    if connection.dialect.name == "postgresql":
+        for table in tables:
+            connection.exec_driver_sql(f'ALTER TABLE "{table.name}" ENABLE ROW LEVEL SECURITY')
+
+
+
 
 ROLES = ("admin", "maker", "checker")
 STATUSES = ("Needs verification", "Awaiting approval", "Approved", "Rejected", "Frozen")
@@ -155,6 +169,15 @@ def make_engine(url: str) -> Engine:
             # audit chain and optimistic version checks cannot interleave.
             conn.exec_driver_sql("BEGIN IMMEDIATE")
         return engine
+    # Split on the last authority separator so raw @, /, # and ? in a
+    # password are encoded. Preserve already percent-encoded credentials.
+    scheme, _, rest = url.partition("://")
+    if scheme.startswith("postgres") and "@" in rest:
+        credentials, host = rest.rsplit("@", 1)
+        username, separator, password = credentials.partition(":")
+        if separator:
+            encoded = re.sub(r"%(?![0-9a-fA-F]{2})", "%25", password)
+            url = f"{scheme}://{username}:{quote(encoded, safe='%')}@{host}"
     parsed = make_url(url)
     if parsed.get_backend_name() in {"postgres", "postgresql"}:
         # SQLAlchemy 2.1 defaults to psycopg 3. Use the bundled driver even

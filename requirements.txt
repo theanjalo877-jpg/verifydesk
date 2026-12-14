@@ -8,3 +8,4 @@ SQLAlchemy==2.1.10
 psycopg2-binary==2.9.11
 fpdf2==2.9.0
 cryptography==51.0.1
+httpx==0.28.1
