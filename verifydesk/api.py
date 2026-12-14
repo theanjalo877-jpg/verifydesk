@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import hmac
+import logging
+from dataclasses import replace
 import threading
 from datetime import timedelta, timezone
 
@@ -9,9 +11,11 @@ from fastapi import Depends, FastAPI, Request
 from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel, Field
 from sqlalchemy import select
+from sqlalchemy.engine import make_url
+from sqlalchemy.exc import SQLAlchemyError
 
 from . import audit, export, services, triage
-from .config import Settings, load_settings
+from .config import ROOT, Settings, load_settings
 from .db import create_schema, drop_schema, make_engine, sessions as sessions_t, users as users_t, utcnow, write_transaction
 from .security import LoginThrottle, new_token, token_hash, verify_password
 from .seed import DEMO_USERS, seed_demo_request, seed_sandbox
@@ -103,10 +107,43 @@ def initialise(engine, settings: Settings) -> None:
                                               "role": "admin", "password": settings.bootstrap_admin_password})
 
 
-def create_api(settings: Settings | None = None) -> FastAPI:
-    settings = settings or load_settings()
+def init_db(settings: Settings):
+    """Bind the API to one initialised database for its entire lifetime."""
+    engine = None
+    try:
+        engine = make_engine(settings.database_url)
+        initialise(engine, settings)
+        return engine, settings
+    except (SQLAlchemyError, ImportError, ValueError) as exc:
+        if engine is not None:
+            engine.dispose()
+        if not settings.database_url.startswith(("postgres:", "postgresql:", "postgresql+")):
+            raise
+        # Avoid logging SQL parameters or credentials from the connection URL.
+        cause = getattr(exc, "orig", exc)
+        message = str(cause).replace(settings.database_url, "[database URL]")
+        try:
+            password = make_url(settings.database_url).password
+        except (SQLAlchemyError, ValueError):
+            message = "Invalid PostgreSQL connection URL"
+        else:
+            if password:
+                message = message.replace(password, "[redacted]")
+        logging.getLogger(__name__).error("PostgreSQL startup failed (%s): %s", type(cause).__name__, message)
+        if not settings.sandbox:
+            raise
+
+    logging.getLogger(__name__).warning("Using local SQLite sandbox until restart")
+    directory = ROOT / "data"
+    directory.mkdir(exist_ok=True)
+    settings = replace(settings, database_url=f"sqlite:///{directory / 'sandbox-fallback.db'}")
     engine = make_engine(settings.database_url)
     initialise(engine, settings)
+    return engine, settings
+
+
+def create_api(settings: Settings | None = None) -> FastAPI:
+    engine, settings = init_db(settings or load_settings())
     throttle = LoginThrottle()
     reset_lock = threading.Lock()
 

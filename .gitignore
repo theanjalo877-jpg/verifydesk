@@ -6,3 +6,4 @@ data/
 backups/
 *.vdsnap
 .env
+.streamlit/secrets.toml

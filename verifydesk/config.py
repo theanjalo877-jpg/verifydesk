@@ -2,7 +2,7 @@
 
 VERIFYDESK_MODE        sandbox (default) | production
 DATABASE_URL           SQLAlchemy URL; default sqlite:///<repo>/data/verifydesk.db
-                       PostgreSQL / Supabase: postgresql+psycopg://user:pass@host:5432/db
+                       PostgreSQL / Supabase: postgresql://user:pass@host:5432/db
 VERIFYDESK_REQUIRE_INDEPENDENT_VERIFIER   1 (default): the verifier must not be the initiator
 VERIFYDESK_SESSION_HOURS                  session lifetime (default 8)
 VERIFYDESK_BOOTSTRAP_ADMIN_EMAIL / _PASSWORD   first admin in production when no users exist
@@ -37,18 +37,16 @@ class Settings:
         return self.mode == "sandbox"
 
 
-def load_settings() -> Settings:
+def load_settings(database_url: str | None = None) -> Settings:
     mode = os.environ.get("VERIFYDESK_MODE", "sandbox").strip().lower()
     if mode not in {"sandbox", "production"}:
         raise RuntimeError("VERIFYDESK_MODE must be 'sandbox' or 'production'.")
-    url = os.environ.get("DATABASE_URL", "").strip()
+    url = (database_url or os.environ.get("DATABASE_URL", "")).strip()
     if not url:
         (ROOT / "data").mkdir(exist_ok=True)
         url = f"sqlite:///{ROOT / 'data' / 'verifydesk.db'}"
     if url.startswith("postgres://"):  # Supabase / Heroku style URLs
-        url = "postgresql+psycopg://" + url[len("postgres://"):]
-    elif url.startswith("postgresql://"):
-        url = "postgresql+psycopg://" + url[len("postgresql://"):]
+        url = "postgresql://" + url[len("postgres://"):]
     return Settings(
         mode=mode,
         database_url=url,

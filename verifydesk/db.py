@@ -8,7 +8,7 @@ from sqlalchemy import (
     Boolean, CheckConstraint, Column, DateTime, ForeignKey, Integer, MetaData, String, Table, Text,
     create_engine, event, text,
 )
-from sqlalchemy.engine import Connection, Engine
+from sqlalchemy.engine import Connection, Engine, make_url
 from sqlalchemy.pool import StaticPool
 
 metadata = MetaData()
@@ -155,7 +155,17 @@ def make_engine(url: str) -> Engine:
             # audit chain and optimistic version checks cannot interleave.
             conn.exec_driver_sql("BEGIN IMMEDIATE")
         return engine
-    return create_engine(url, pool_pre_ping=True)
+    parsed = make_url(url)
+    if parsed.get_backend_name() in {"postgres", "postgresql"}:
+        # SQLAlchemy 2.1 defaults to psycopg 3. Use the bundled driver even
+        # for legacy URLs and avoid automatic prepared statements on port 6543.
+        parsed = parsed.set(drivername="postgresql+psycopg2")
+        host = parsed.query.get("host", parsed.host)
+        if "sslmode" not in parsed.query and host and host not in ("localhost", "127.0.0.1", "::1") and not str(host).startswith("/"):
+            parsed = parsed.update_query_dict({"sslmode": "require"})
+        if "connect_timeout" not in parsed.query:
+            parsed = parsed.update_query_dict({"connect_timeout": "8"})
+    return create_engine(parsed, pool_pre_ping=True, hide_parameters=True)
 
 
 def create_schema(engine: Engine) -> None:

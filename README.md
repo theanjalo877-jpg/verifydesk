@@ -51,7 +51,7 @@ The SQLite database is created at `data/verifydesk.db`. On Streamlit Community C
 | Variable | Default | Meaning |
 |---|---|---|
 | `VERIFYDESK_MODE` | `sandbox` | `sandbox`: demo personas, fictional data, reset button. `production`: password sign-in only, no demo data, no API docs |
-| `DATABASE_URL` | `sqlite:///data/verifydesk.db` | PostgreSQL or Supabase: `postgresql://user:pass@host:5432/db` (install `requirements-optional.txt`) |
+| `DATABASE_URL` | `sqlite:///data/verifydesk.db` | PostgreSQL or Supabase: `postgresql://user:pass@host:5432/db` (driver included) |
 | `VERIFYDESK_BOOTSTRAP_ADMIN_EMAIL` / `_PASSWORD` | unset | Creates the first admin in an empty production database |
 | `VERIFYDESK_REQUIRE_INDEPENDENT_VERIFIER` | `1` | The callback must be made by someone other than the person who logged the request |
 | `VERIFYDESK_SESSION_HOURS` | `8` | Session lifetime |
@@ -59,6 +59,8 @@ The SQLite database is created at `data/verifydesk.db`. On Streamlit Community C
 | `VERIFYDESK_BACKUP_KEY` | unset | Fernet key for encrypted snapshots |
 
 Keep secrets in your host's secret manager, never in the repository.
+
+Set `DATABASE_URL` at the top level of Streamlit Secrets or in the environment. Remote PostgreSQL connections default to `sslmode=require`. The Supabase transaction pooler on port 6543 is supported. Use separate sandbox and production databases. Startup creates tables and seeds an empty sandbox. If PostgreSQL initialisation fails in sandbox mode, check the server logs and `/api/health` for the active database. The local `data/sandbox-fallback.db` is temporary on Cloud and never synchronises to Supabase. Restart after correcting the connection. Production fails closed.
 
 ## Live Sandbox Mode
 
